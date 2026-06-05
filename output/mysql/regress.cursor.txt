@@ -1,0 +1,1 @@
+@db-automation 请阅读 output/mysql/regress.agent.md 和 skills/distilled/mysql/matrix.md ，根据发版需求列出应回归的 Nuwa 场景名清单。

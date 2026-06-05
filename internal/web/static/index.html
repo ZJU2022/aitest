@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UDB AI测试助手</title>
+  <!-- ui: udb-ai-test-assistant-autocheck -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --side: #0f172a;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --bg: #f1f5f9;
+      --card: #fff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --ok: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, -apple-system, "PingFang SC", sans-serif; background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; }
+    .shell { display: flex; height: 100vh; }
+    .sidebar {
+      width: 200px; background: var(--side); color: #94a3b8;
+      display: flex; flex-direction: column; padding: 16px 10px; flex-shrink: 0;
+    }
+    .logo { padding: 8px 10px 20px; border-bottom: 1px solid #1e293b; margin-bottom: 12px; }
+    .logo strong { display: block; color: #f8fafc; font-size: 1.05rem; }
+    .logo small { font-size: 0.68rem; color: #64748b; margin-top: 4px; display: block; line-height: 1.4; }
+    .nav-btn {
+      display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 2px;
+      border: none; border-radius: 8px; background: transparent; color: #cbd5e1;
+      font-family: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    }
+    .nav-btn:hover { background: #1e293b; color: #fff; }
+    .nav-btn.active { background: #1e293b; color: #fff; box-shadow: inset 3px 0 0 var(--accent); }
+    .side-tip {
+      margin-top: auto; padding: 12px; font-size: 0.72rem; line-height: 1.5;
+      color: #64748b; border-top: 1px solid #1e293b;
+    }
+    .main { flex: 1; overflow-y: auto; padding: 24px 28px 40px; }
+    .head { margin-bottom: 20px; }
+    .head h1 { font-size: 1.3rem; }
+    .head p { color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 280px; gap: 18px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .shell { flex-direction: column; height: auto; } body { overflow: auto; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h3 { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 14px; letter-spacing: 0.04em; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-family: inherit; font-size: 0.9rem; margin-bottom: 12px; background: #fafafa;
+    }
+    textarea { min-height: 160px; resize: vertical; line-height: 1.5; }
+    textarea.tall { min-height: 200px; }
+    textarea.readonly { background: #f1f5f9; font-size: 0.84rem; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hint { font-size: 0.78rem; color: var(--muted); margin: -6px 0 10px; font-weight: 400; }
+    .btn {
+      width: 100%; padding: 12px; border: none; border-radius: 8px; font-family: inherit;
+      font-size: 0.92rem; font-weight: 600; cursor: pointer; color: #fff; background: var(--accent);
+    }
+    .btn:hover:not(:disabled) { background: #1d4ed8; }
+    .btn:disabled { opacity: 0.5; }
+    .btn-outline { background: #fff; color: var(--accent); border: 1px solid var(--border); margin-top: 8px; }
+    .out { border: 1px solid var(--border); border-radius: 12px; background: var(--card); overflow: hidden; position: sticky; top: 0; }
+    .out-h { padding: 10px 14px; font-size: 0.7rem; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--border); text-transform: uppercase; }
+    .out-b { padding: 12px 14px; font-size: 0.84rem; line-height: 1.55; white-space: pre-wrap; max-height: 360px; overflow-y: auto; }
+    .out-b.ok { background: #ecfdf5; color: #065f46; }
+    .out-b.err { background: #fef2f2; color: #991b1b; }
+    .out-b.wait { background: #fffbeb; color: #92400e; }
+    .out-b.info { background: #f0f9ff; color: #0369a1; }
+    .guide {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1px solid #bfdbfe; border-radius: 12px; padding: 20px; margin-bottom: 18px;
+    }
+    .guide h2 { font-size: 1rem; margin-bottom: 12px; }
+    .steps { list-style: none; counter-reset: s; }
+    .steps li {
+      counter-increment: s; position: relative; padding: 10px 0 10px 36px;
+      border-bottom: 1px dashed #cbd5e1; font-size: 0.88rem; line-height: 1.5;
+    }
+    .steps li:last-child { border-bottom: none; }
+    .steps li::before {
+      content: counter(s); position: absolute; left: 0; top: 10px;
+      width: 24px; height: 24px; background: var(--accent); color: #fff;
+      border-radius: 50%; font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps strong { color: var(--text); }
+    .cursor-box {
+      margin-top: 14px; padding: 14px; background: #1e293b; color: #e2e8f0;
+      border-radius: 8px; font-size: 0.82rem; line-height: 1.5;
+    }
+    .cursor-box code { color: #7dd3fc; }
+    .note { margin-top: 12px; padding: 10px 12px; background: #f8fafc; border-radius: 8px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .paths { font-size: 0.76rem; color: var(--muted); font-family: monospace; margin-top: 8px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(50px);
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 0.85rem;
+      opacity: 0; transition: .2s; z-index: 99;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .matrix-toolbar { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
+    .matrix-toolbar .field { flex: 1; margin: 0; }
+    .matrix-toolbar .btn { width: auto; padding: 10px 18px; }
+    .matrix-wrap { display: flex; flex-direction: column; gap: 16px; }
+    .matrix-product { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .matrix-product-head { display: flex; justify-content: space-between; padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid var(--border); }
+    .matrix-product-head h3 { font-size: 0.9rem; }
+    .matrix-product-head span { font-size: 0.78rem; color: var(--muted); }
+    .matrix-scroll { overflow-x: auto; }
+    .matrix-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .matrix-table th { text-align: left; padding: 8px 12px; background: #f1f5f9; color: var(--muted); font-size: 0.72rem; border-bottom: 1px solid var(--border); }
+    .matrix-table td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+    .matrix-table .col-cap { font-weight: 600; width: 130px; }
+    .matrix-table .col-num { width: 64px; text-align: center; }
+    .count-badge { display: inline-block; min-width: 28px; padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+    .count-badge.has { background: #d1fae5; color: #047857; }
+    .count-badge.zero { background: #f3f4f6; color: #9ca3af; }
+    .scene-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .scene-pill { padding: 3px 8px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 5px; color: #1e40af; font-size: 0.76rem; }
+    .scene-empty { color: #9ca3af; font-style: italic; }
+    .matrix-empty { padding: 32px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    .logo .udb-tag {
+      display: inline-block; font-size: 0.62rem; font-weight: 700; color: #93c5fd;
+      background: #1e3a5f; padding: 2px 6px; border-radius: 4px; margin-bottom: 6px;
+    }
+    .out-stack { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 0; }
+    .out-sm .out-b { max-height: 200px; }
+    .tech-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; max-width: 720px; }
+    .tech-card h3 { font-size: 0.95rem; margin: 18px 0 8px; color: var(--text); }
+    .tech-card h3:first-child { margin-top: 0; }
+    .tech-card p, .tech-card li { font-size: 0.86rem; color: var(--muted); line-height: 1.6; margin-bottom: 8px; }
+    .tech-card ul { padding-left: 18px; margin-bottom: 12px; }
+    .flow {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .flow span {
+      background: #eff6ff; border: 1px solid #bfdbfe; padding: 6px 10px; border-radius: 6px; color: #1e40af;
+    }
+    .flow em { font-style: normal; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="udb-tag">UDB · AI</span>
+        <strong>UDB AI测试助手</strong>
+        <small>MySQL / PG / SQL Server…<br />AI 辅助 · Nuwa 拨测</small>
+      </div>
+      <button type="button" class="nav-btn active" data-panel="home" data-title="怎么用" data-desc="UDB 拨测场景：写需求 → Cursor 写 JSON → 自动检查。">怎么用</button>
+      <button type="button" class="nav-btn" data-panel="run" data-title="写需求" data-desc="生成任务单；JSON 出现后自动检查。">① 写需求</button>
+      <button type="button" class="nav-btn" data-panel="finish" data-title="检查 JSON" data-desc="手动选择文件复查（写需求页也会自动检查）。">② 检查 JSON</button>
+      <button type="button" class="nav-btn" data-panel="matrix" data-title="覆盖矩阵" data-desc="UDB 各产品已有场景覆盖。">③ 覆盖矩阵</button>
+      <button type="button" class="nav-btn" data-panel="regress-task" data-title="发版回归" data-desc="生成发版回归 Cursor 任务单。">④ 发版回归</button>
+      <button type="button" class="nav-btn" data-panel="tech" data-title="技术原理" data-desc="本工具如何与 UDB 语料、Cursor、Nuwa 配合。">技术原理</button>
+      <p class="side-tip">写 JSON 用 <strong style="color:#93c5fd">Cursor</strong><br />@db-automation</p>
+    </aside>
+
+    <main class="main">
+      <header class="head">
+        <h1 id="pageTitle">怎么用</h1>
+        <p id="pageDesc">三步走，生成 JSON 在 Cursor 里完成。</p>
+      </header>
+
+      <!-- 首页引导 -->
+      <section id="panel-home" class="panel active">
+        <div class="guide">
+          <h2>三步完成一个 Nuwa 场景</h2>
+          <ol class="steps">
+            <li>点左侧 <strong>① 写需求</strong>，填场景名和需求 → 生成一段话</li>
+            <li>打开 <strong>Cursor</strong>，对话里输入 <strong>@db-automation</strong>，粘贴这段话 → 等 Agent 写好 <code>output/.../xxx.json</code></li>
+            <li>Cursor 写好 JSON 后，本页会<strong>自动检查</strong>；通过后在 Nuwa 导入（覆盖导入勾选「覆盖变量组」）</li>
+          </ol>
+          <div class="cursor-box">
+            为什么不在网页里调 AI？<br />
+            Cursor 会用到团队的 <code>RAG</code>、<code>Skill</code>、<code>工程约束</code>，生成质量更稳。<br />
+            本页只做：准备任务、检查文件、看覆盖。
+          </div>
+        </div>
+        <button type="button" class="btn" id="btnGoRun">开始写需求 →</button>
+      </section>
+
+      <!-- 写需求 -->
+      <section id="panel-run" class="panel">
+        <div class="grid">
+          <div class="card">
+            <h3>你的测试需求</h3>
+            <div class="row2">
+              <div><label for="runScene">场景名称</label><input id="runScene" placeholder="基础05 - 单点 MySQL 新机型" /></div>
+              <div><label for="runProduct">产品</label><select id="runProduct"></select></div>
+            </div>
+            <label for="runBody">需求正文</label>
+            <p class="hint">测试范围、验收标准等</p>
+            <textarea id="runBody" class="tall" placeholder="## 测试范围&#10;1. VPC 前置&#10;2. 创建 MySQL…"></textarea>
+            <button type="button" class="btn" id="btnRun">生成 Cursor 任务</button>
+            <div class="note"><strong>下一步：</strong>复制下面文字 → Cursor → @db-automation → 粘贴发送。<br />JSON 生成后本页<strong>自动检查</strong>（无需再点②）。</div>
+            <label for="runCursor" style="margin-top:14px">复制到 Cursor</label>
+            <textarea id="runCursor" class="readonly" readonly placeholder="点「生成 Cursor 任务」后显示…"></textarea>
+            <button type="button" class="btn btn-outline" id="btnCopyRun">一键复制</button>
+            <p class="paths" id="runPaths"></p>
+          </div>
+          <div class="out-stack">
+            <div class="out out-sm">
+              <div class="out-h">任务状态</div>
+              <div id="runResult" class="out-b info">填写需求后点「生成 Cursor 任务」。</div>
+            </div>
+            <div class="out">
+              <div class="out-h">JSON 自动检查</div>
+              <div id="autoCheckResult" class="out-b info">生成任务后，等待 Cursor 写出 JSON 将自动校验。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 检查 JSON -->
+      <section id="panel-finish" class="panel">
+        <div class="grid">
+          <div class="card">
+            <h3>选择文件</h3>
+            <label for="finProduct">产品</label>
+            <select id="finProduct"></select>
+            <label for="finJson">JSON 文件（output 目录）</label>
+            <select id="finJson"><option>加载中…</option></select>
+            <button type="button" class="btn" id="btnFinish">检查能否导入</button>
+            <div class="note">写需求页会自动检查；这里可选手动复查其他 json。</div>
+          </div>
+          <div class="out">
+            <div class="out-h">校验结果</div>
+            <div id="finResult" class="out-b info">选择文件后检查。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 覆盖矩阵 -->
+      <section id="panel-matrix" class="panel">
+        <div class="card" style="margin-bottom:14px">
+          <div class="matrix-toolbar">
+            <div class="field">
+              <label for="matProduct">产品</label>
+              <select id="matProduct"><option value="all">全部产品</option></select>
+            </div>
+            <button type="button" class="btn" id="btnMatrix" style="width:auto;padding:10px 18px">加载</button>
+          </div>
+        </div>
+        <div id="matWrap" class="matrix-wrap">
+          <div class="matrix-empty">选择产品后点「加载」</div>
+        </div>
+      </section>
+
+      <!-- 发版回归 -->
+      <section id="panel-regress-task" class="panel">
+        <div class="grid">
+          <div class="card">
+            <h3>发版说明</h3>
+            <div class="row2">
+              <div><label for="regTaskTitle">标题</label><input id="regTaskTitle" placeholder="发版回归" /></div>
+              <div><label for="regTaskProduct">产品</label><select id="regTaskProduct"></select></div>
+            </div>
+            <label for="regTaskBody">改动范围</label>
+            <textarea id="regTaskBody" class="tall"></textarea>
+            <button type="button" class="btn" id="btnRegressTask">生成 Cursor 任务</button>
+            <label for="regTaskCursor" style="margin-top:14px">复制到 Cursor</label>
+            <textarea id="regTaskCursor" class="readonly" readonly></textarea>
+            <button type="button" class="btn btn-outline" id="btnCopyRegTask">一键复制</button>
+            <div class="note">在 Cursor 里 @db-automation，让 Agent 列出应回归的场景清单。</div>
+          </div>
+          <div class="out">
+            <div class="out-h">状态</div>
+            <div id="regTaskResult" class="out-b info">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 技术原理 -->
+      <section id="panel-tech" class="panel">
+        <div class="tech-card">
+          <h3>这是干什么的？</h3>
+          <p><strong>UDB AI测试助手</strong> 面向 UCloud <strong>UDB</strong>（MySQL、PostgreSQL、SQL Server、MongoDB、Proxy）团队的 <strong>Nuwa 拨测场景</strong>制作流程。结合 <strong>AI（Cursor Agent）</strong> 与工程语料，网页负责「准备任务、等 JSON、自动校验」；写场景 JSON 在 <strong>Cursor + @db-automation</strong>。</p>
+
+          <div class="flow">
+            <span>data/mysql 语料</span><em>→</em>
+            <span>蒸馏 distill</span><em>→</em>
+            <span>RAG 检索</span><em>→</em>
+            <span>Cursor Agent</span><em>→</em>
+            <span>output/*.json</span><em>→</em>
+            <span>finish 校验</span><em>→</em>
+            <span>Nuwa 导入</span>
+          </div>
+
+          <h3>1. 语料蒸馏（distill）</h3>
+          <ul>
+            <li>读 <code>1.md</code>（Nuwa 平台规则）和 <code>data/&lt;产品&gt;/</code> 里已有场景 JSON</li>
+            <li>生成 <code>skills/distilled/nuwa-rules/</code>、<code>skills/distilled/mysql/chunks/</code>、<code>CORPUS-GUIDE.md</code>、<code>matrix.md</code></li>
+            <li>首次或语料更新时自动执行（<code>./dbassist run</code> 会触发）</li>
+          </ul>
+
+          <h3>2. 写需求（run）</h3>
+          <ul>
+            <li>把你的测试需求存成 <code>requirements/*.md</code></li>
+            <li>按需求关键词从蒸馏结果里 <strong>RAG 检索</strong>相关步骤片段</li>
+            <li>拼成 <code>*.agent.md</code> 任务单 + 给 Cursor 的一键复制话术</li>
+          </ul>
+
+          <h3>3. Cursor 写 JSON（Skill）</h3>
+          <ul>
+            <li>对话 <code>@db-automation</code> 会加载团队 Skill、规则和 RAG 语料</li>
+            <li>Agent <strong>新编排</strong> 步骤（不整包克隆旧 UUID），输出 Nuwa 导入 JSON</li>
+            <li>工程约束：<code>config/nuwa-test-secrets.json</code> 密码、双变量组、CreateUDB 字段等由 Skill + finish 共同保证</li>
+          </ul>
+
+          <h3>4. 自动检查（finish）</h3>
+          <ul>
+            <li>校验 JSON 结构、UUID、HTTP/SQL 步骤字段</li>
+            <li>对照 <code>config/nuwa-test-secrets.json</code> 检查变量组密码</li>
+            <li>MySQL 要求至少 2 个变量组（国内/海外）、场景级 MachineType 等</li>
+            <li>写需求页检测到 <code>output/...</code> 文件出现后<strong>自动执行</strong></li>
+          </ul>
+
+          <h3>5. 为什么网页不调大模型？</h3>
+          <p>Cursor Agent 能多读文件、多轮修改，并完整走 Skill + RAG + 工程约束；一次 API 调用容易漏步骤。本页专注 UDB 团队固定 SOP，降低使用门槛。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function toast(m) {
+      const t = $("toast");
+      t.textContent = m;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+    function out(id, kind, text) {
+      const el = $(id);
+      el.className = "out-b " + kind;
+      el.textContent = text;
+    }
+    function product() {
+      const s = $("runProduct");
+      return (s && s.value) || localStorage.getItem("nuwa_product") || "mysql";
+    }
+    function req(scene, body, sel) {
+      return { product: (sel && sel.value) || product(), sceneName: scene, requirementBody: body };
+    }
+
+    let pollTimer = null;
+    let pendingJsonPath = "";
+
+    function stopAutoCheck() {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    async function runFinishCheck(path, outId) {
+      const r = await fetch("/api/finish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonPath: path }),
+      });
+      const d = await r.json();
+      const text = (d.error ? d.error + "\n\n" : "") + (d.messages || []).join("\n");
+      out(outId, d.ok ? "ok" : "err", text);
+      return d;
+    }
+
+    function startAutoCheck(jsonPath) {
+      stopAutoCheck();
+      if (!jsonPath) return;
+      pendingJsonPath = jsonPath;
+      out("autoCheckResult", "wait",
+        "等待 Cursor 生成 JSON…\n" + jsonPath + "\n\n每 5 秒检测一次，发现后自动 finish 校验。");
+      pollTimer = setInterval(async () => {
+        try {
+          const er = await fetch("/api/json-exists?path=" + encodeURIComponent(jsonPath));
+          const ed = await er.json();
+          if (!ed.exists) return;
+          stopAutoCheck();
+          out("autoCheckResult", "wait", "已发现 JSON，正在检查…");
+          const d = await runFinishCheck(jsonPath, "autoCheckResult");
+          await loadJsonFiles();
+          if ($("finJson")) {
+            for (const o of $("finJson").options) {
+              if (o.value === jsonPath) { $("finJson").value = jsonPath; break; }
+            }
+          }
+          if (d.ok) toast("JSON 自动检查通过");
+          else toast("JSON 已生成，但校验未通过，请在 Cursor 里让 Agent 修改");
+        } catch (e) {
+          out("autoCheckResult", "err", e.message);
+          stopAutoCheck();
+        }
+      }, 5000);
+    }
+
+    function switchPanel(panel, title, desc) {
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      $("panel-" + panel).classList.add("active");
+      $("pageTitle").textContent = title;
+      $("pageDesc").textContent = desc;
+      if (panel === "finish") loadJsonFiles();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        switchPanel(btn.dataset.panel, btn.dataset.title, btn.dataset.desc);
+      };
+    });
+    $("btnGoRun").onclick = () => document.querySelector('.nav-btn[data-panel="run"]').click();
+
+    async function loadProducts() {
+      let list = [{ id: "mysql", label: "UDB MySQL" }];
+      try {
+        const r = await fetch("/api/products");
+        const d = await r.json();
+        if (d.products) list = d.products;
+      } catch (_) {}
+      ["runProduct", "finProduct", "regTaskProduct", "matProduct"].forEach((id) => {
+        const sel = $(id);
+        if (!sel) return;
+        const keepAll = id === "matProduct";
+        sel.innerHTML = keepAll ? '<option value="all">全部产品</option>' : "";
+        list.forEach((p) => {
+          const o = document.createElement("option");
+          o.value = p.id;
+          o.textContent = p.label || p.id;
+          sel.appendChild(o);
+        });
+      });
+      const saved = localStorage.getItem("nuwa_product");
+      if (saved && $("runProduct")) $("runProduct").value = saved;
+      $("runProduct").onchange = () => {
+        localStorage.setItem("nuwa_product", $("runProduct").value);
+        if ($("finProduct")) $("finProduct").value = $("runProduct").value;
+        if ($("regTaskProduct")) $("regTaskProduct").value = $("runProduct").value;
+        loadJsonFiles();
+      };
+      if ($("finProduct")) $("finProduct").value = product();
+      if ($("regTaskProduct")) $("regTaskProduct").value = product();
+    }
+
+    async function loadJsonFiles() {
+      const sel = $("finJson");
+      const prod = ($("finProduct") && $("finProduct").value) || product();
+      try {
+        const r = await fetch("/api/json-files?product=" + encodeURIComponent(prod));
+        const d = await r.json();
+        sel.innerHTML = "";
+        if (!(d.files || []).length) {
+          sel.innerHTML = '<option value="">（还没有，等 Cursor 生成）</option>';
+          return;
+        }
+        d.files.forEach((f) => {
+          const o = document.createElement("option");
+          o.value = f;
+          o.textContent = f.split("/").pop();
+          o.title = f;
+          sel.appendChild(o);
+        });
+      } catch (_) {
+        sel.innerHTML = '<option value="">加载失败</option>';
+      }
+    }
+    if ($("finProduct")) $("finProduct").onchange = loadJsonFiles;
+
+    $("btnRun").onclick = async () => {
+      const scene = $("runScene").value.trim();
+      const body = $("runBody").value.trim();
+      if (!scene || !body) { out("runResult", "err", "请填写场景名称和需求"); return; }
+      $("btnRun").disabled = true;
+      try {
+        const r = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(req(scene, body, $("runProduct"))),
+        });
+        const d = await r.json();
+        if (!d.ok) { out("runResult", "err", d.error || "失败"); return; }
+        $("runCursor").value = d.task.cursorText || "";
+        $("runPaths").textContent = (d.task.agentPath || "") + "\n→ " + (d.task.jsonPath || "");
+        out("runResult", "ok", "已生成！请复制上方文字，去 Cursor 粘贴（@db-automation）");
+        if (d.task.jsonPath) startAutoCheck(d.task.jsonPath);
+      } catch (e) { out("runResult", "err", e.message); }
+      finally { $("btnRun").disabled = false; }
+    };
+    $("btnCopyRun").onclick = async () => {
+      const t = $("runCursor").value;
+      if (!t) { toast("请先生成任务"); return; }
+      try { await navigator.clipboard.writeText(t); } catch (_) { $("runCursor").select(); document.execCommand("copy"); }
+      toast("已复制，去 Cursor 粘贴");
+    };
+
+    $("btnFinish").onclick = async () => {
+      const path = $("finJson").value;
+      if (!path) { out("finResult", "err", "请选择 json 文件"); return; }
+      out("finResult", "wait", "检查中…");
+      $("btnFinish").disabled = true;
+      try { await runFinishCheck(path, "finResult"); }
+      catch (e) { out("finResult", "err", e.message); }
+      finally { $("btnFinish").disabled = false; }
+    };
+
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+    function renderMatrix(tables) {
+      const wrap = $("matWrap");
+      if (!tables || !tables.length) {
+        wrap.innerHTML = '<div class="matrix-empty">暂无数据</div>';
+        return;
+      }
+      wrap.innerHTML = tables.map((tbl) => {
+        const title = (tbl.label || tbl.product);
+        const rows = (tbl.rows || []).map((row) => {
+          const n = row.count || 0;
+          const pills = n
+            ? (row.scenes || []).map((s) => '<span class="scene-pill">' + esc(s) + "</span>").join("")
+            : '<span class="scene-empty">暂无</span>';
+          return `<tr><td class="col-cap">${esc(row.capability)}</td><td class="col-num"><span class="count-badge ${n?"has":"zero"}">${n}</span></td><td><div class="scene-list">${pills}</div></td></tr>`;
+        }).join("");
+        return `<div class="matrix-product"><div class="matrix-product-head"><h3>${esc(title)}</h3><span>${tbl.totalScenes||0} 场景</span></div><div class="matrix-scroll"><table class="matrix-table"><thead><tr><th>能力</th><th>数</th><th>场景（完整）</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      }).join("");
+    }
+    $("btnMatrix").onclick = async () => {
+      $("matWrap").innerHTML = '<div class="matrix-empty">加载中…</div>';
+      $("btnMatrix").disabled = true;
+      try {
+        const r = await fetch("/api/matrix?product=" + encodeURIComponent($("matProduct").value || "mysql"));
+        const d = await r.json();
+        if (!d.ok) { $("matWrap").innerHTML = '<div class="matrix-empty">' + esc(d.error || "失败") + "</div>"; return; }
+        renderMatrix(d.tables);
+      } catch (e) { $("matWrap").innerHTML = '<div class="matrix-empty">' + esc(e.message) + "</div>"; }
+      finally { $("btnMatrix").disabled = false; }
+    };
+
+    $("btnRegressTask").onclick = async () => {
+      const body = $("regTaskBody").value.trim();
+      if (!body) { out("regTaskResult", "err", "请填写发版说明"); return; }
+      $("btnRegressTask").disabled = true;
+      try {
+        const r = await fetch("/api/regress", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            product: $("regTaskProduct").value || product(),
+            title: $("regTaskTitle").value.trim() || "发版回归",
+            requirementBody: body,
+            useLLM: false,
+            llm: {},
+          }),
+        });
+        const d = await r.json();
+        if (!d.ok) { out("regTaskResult", "err", d.error || "失败"); return; }
+        $("regTaskCursor").value = d.task ? d.task.cursorText : (d.report || "");
+        out("regTaskResult", "ok", "已生成，复制到 Cursor（@db-automation）");
+      } catch (e) { out("regTaskResult", "err", e.message); }
+      finally { $("btnRegressTask").disabled = false; }
+    };
+    $("btnCopyRegTask").onclick = async () => {
+      const t = $("regTaskCursor").value;
+      if (!t) { toast("请先生成"); return; }
+      try { await navigator.clipboard.writeText(t); } catch (_) { $("regTaskCursor").select(); document.execCommand("copy"); }
+      toast("已复制");
+    };
+
+    loadProducts().then(loadJsonFiles);
+  </script>
+</body>
+</html>

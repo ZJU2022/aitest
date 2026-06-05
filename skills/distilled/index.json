@@ -1,0 +1,5593 @@
+{
+  "products": [
+    "mongo",
+    "mysql",
+    "pgsql",
+    "proxy",
+    "sqlserver"
+  ],
+  "scenes": [
+    {
+      "UUID": "f185da1e-c205-43bb-b0ef-01cee9e4b2e1",
+      "Name": "PG综合测试",
+      "SourceFile": "pgsql/pgsql/data (6).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "计费项",
+        "参数模板"
+      ],
+      "UDBAPIs": [
+        "BackupUPgSQL",
+        "CreateUPgSQLInstance",
+        "CreateUPgSQLParamTemplate",
+        "CreateUPgSQLReadonly",
+        "CreateUPgSQLUser",
+        "DeleteUPgSQLInstance",
+        "DeleteUPgSQLParamTemplate",
+        "DeleteUPgSQLUser",
+        "DescribeSubnet",
+        "DescribeVPC",
+        "GetResourceConfigInfo",
+        "GetUPgSQLInstance",
+        "ListUPgSQLBackup",
+        "ListUPgSQLInstance",
+        "ListUPgSQLParamTemplate",
+        "RecoverUPgSQL",
+        "RestartUPgSQLInstance",
+        "SetUPgSQLInstanceParam",
+        "SetUPgSQLParamTemplate",
+        "StartUPgSQLInstance",
+        "StopUPgSQLInstance",
+        "UpdateUPgSQLBackupStrategy",
+        "UpdateUPgSQLPassword",
+        "UpdateUPgSQLUserRemark",
+        "UpgradeUPgSQLInstance",
+        "UpgradeUPgSQLPrecheck",
+        "UpgradeUPgSQLToHA",
+        "UpgradeUPgSQLToNormal"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "642c66f0-e85c-4b07-8d27-14a5efa02be4",
+      "Name": "PG综合测试-api-01-新机型",
+      "SourceFile": "pgsql/pgsql/data (6).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "日志/日志包",
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "ApplyUPgSQLParamTemplate",
+        "BackupUPgSQL",
+        "BackupUPgSQLLog",
+        "CreateUPgSQLInstance",
+        "CreateUPgSQLParamTemplate",
+        "DeleteUPgSQLInstance",
+        "DeleteUPgSQLLogPackage",
+        "DescribeSubnet",
+        "DescribeVPC",
+        "DownloadUPgSQLParamTemplate",
+        "GetUPgSQLBackup",
+        "GetUPgSQLBackupStrategy",
+        "GetUPgSQLBackupURL",
+        "GetUPgSQLInstance",
+        "GetUPgSQLInstanceLog",
+        "GetUPgSQLInstanceParam",
+        "GetUPgSQLInstancePrice",
+        "GetUPgSQLMachineTypeByID",
+        "GetUPgSQLParamTemplate",
+        "GetUPgSQLRollbackTimepoint",
+        "GetUPgSQLUpgradePrice",
+        "GetUPgSQLUpgradeToHAPrice",
+        "ListUPgSQLBackup",
+        "ListUPgSQLInstance",
+        "ListUPgSQLLog",
+        "ListUPgSQLLogPackage",
+        "ListUPgSQLMachineType",
+        "ListUPgSQLMonitorItems",
+        "ListUPgSQLUser",
+        "ListUPgSQLVersion",
+        "SetUPgSQLInstanceParam",
+        "StopUPgSQLInstance",
+        "UpdateUPgSQLAttribute",
+        "UpgradeUPgSQLPrecheck"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "c84322fb-968a-4fd7-8c68-08b9a90d3863",
+      "Name": "PG综合测试-新机型",
+      "SourceFile": "pgsql/pgsql/data (6).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUPgSQL",
+        "CreateUPgSQLInstance",
+        "CreateUPgSQLParamTemplate",
+        "CreateUPgSQLReadonly",
+        "CreateUPgSQLUser",
+        "DeleteUPgSQLInstance",
+        "DeleteUPgSQLParamTemplate",
+        "DeleteUPgSQLUser",
+        "DescribeSubnet",
+        "DescribeVPC",
+        "GetResourceConfigInfo",
+        "GetUPgSQLInstance",
+        "ListUPgSQLBackup",
+        "ListUPgSQLInstance",
+        "ListUPgSQLParamTemplate",
+        "RecoverUPgSQL",
+        "RestartUPgSQLInstance",
+        "SetUPgSQLInstanceParam",
+        "SetUPgSQLParamTemplate",
+        "StartUPgSQLInstance",
+        "StopUPgSQLInstance",
+        "UpdateUPgSQLBackupStrategy",
+        "UpdateUPgSQLPassword",
+        "UpdateUPgSQLUserRemark",
+        "UpgradeUPgSQLInstance",
+        "UpgradeUPgSQLPrecheck",
+        "UpgradeUPgSQLToHA",
+        "UpgradeUPgSQLToNormal"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "21fa3c38-8956-41bc-9906-4e1c0cb1ccca",
+      "Name": "SQLServer综合测试",
+      "SourceFile": "sqlserver/sqlserver/data (9).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "升降级/规格/磁盘",
+        "资源回收",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateSqlserverAccount",
+        "CreateSqlserverDatabase",
+        "CreateUDBInstance",
+        "DeleteSqlserverAccount",
+        "DeleteSqlserverDatabase",
+        "DeleteUDBInstance",
+        "DescribeSqlserverAccounts",
+        "DescribeSqlserverDatabases",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceBackupURL",
+        "DescribeUDBInstanceState",
+        "DescribeVPC",
+        "GrantAccountPrivileges",
+        "ModifySqlserverPassword",
+        "ModifyUDBInstanceName",
+        "ModifyUDBInstancePassword",
+        "ModifyUDBInstanceRemarkName",
+        "ResizeUDBInstance",
+        "RestartUDBInstance",
+        "StartUDBInstance",
+        "StopUDBInstance",
+        "UpdateUDBInstanceBackupStrategy"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "cbb55962-9a1f-479c-bc70-aa0cc2d4e43b",
+      "Name": "SQLServer综合测试-Quatity",
+      "SourceFile": "sqlserver/sqlserver/data (9).json",
+      "Priority": "P0",
+      "Features": [
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeVPC"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "3216a92d-1077-4282-b6cf-4901a4bf9f28",
+      "Name": "SQLServer综合测试-新",
+      "SourceFile": "sqlserver/sqlserver/data (9).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "SSL",
+        "升降级/规格/磁盘",
+        "资源回收",
+        "计费项",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateSqlserverAccount",
+        "CreateSqlserverDatabase",
+        "CreateUDBInstance",
+        "DeleteSqlserverAccount",
+        "DeleteSqlserverDatabase",
+        "DeleteUDBInstance",
+        "DescribeSqlserverAccounts",
+        "DescribeSqlserverDatabases",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceBackupURL",
+        "DescribeUDBInstanceState",
+        "DescribeVPC",
+        "GrantAccountPrivileges",
+        "ModifySqlserverPassword",
+        "ModifyUDBInstanceName",
+        "ModifyUDBInstancePassword",
+        "ModifyUDBInstanceRemarkName",
+        "ModifyUDBInstanceSSL",
+        "ResizeUDBInstance",
+        "RestartUDBInstance",
+        "StartUDBInstance",
+        "StopUDBInstance",
+        "UpdateUDBInstanceBackupStrategy"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "92df6d7d-7c02-4a66-93dd-3bcecf4fa8a6",
+      "Name": "SQLServer综合测试-集群版",
+      "SourceFile": "sqlserver/sqlserver/data (9).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "计费项",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateSqlserverAccount",
+        "CreateSqlserverDatabase",
+        "CreateUDBInstance",
+        "DeleteSqlserverAccount",
+        "DeleteSqlserverDatabase",
+        "DeleteUDBInstance",
+        "DescribeSqlserverAccounts",
+        "DescribeSqlserverDatabases",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceBackupURL",
+        "DescribeUDBInstanceState",
+        "DescribeVPC",
+        "GrantAccountPrivileges",
+        "ModifySqlserverPassword",
+        "ModifyUDBInstanceName",
+        "ModifyUDBInstanceRemarkName",
+        "RestartUDBInstance",
+        "StartUDBInstance",
+        "StopUDBInstance",
+        "UpdateUDBInstanceBackupStrategy"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "e263aa12-cc09-442b-b85e-c85b20540b2c",
+      "Name": "binlog转储01-回档至原实例-拨测",
+      "SourceFile": "mysql/mysql/data (14).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "ModifyUDBBinlogBackupStrategy",
+        "PoweroffUHostInstance",
+        "RollbackUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证～切掉第一个binlog",
+          "CmdList": [
+            "flush logs;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证01 - 建库",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02 - 建表",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03 - 插数据",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证～获取权限01  ",
+          "CmdList": [
+            "update mysql.user set Super_priv='Y' where user='root';",
+            "flush privileges;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证～命令使本地binlog不可用",
+          "CmdList": [
+            "purge binary logs to 'mysql-bin.000002';"
+          ]
+        },
+        {
+          "StepName": "CRUD验证～确认使用远端Binlog",
+          "CmdList": [
+            "show binary logs;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证～确保有数据",
+          "CmdList": [
+            "select * from users;"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "299746ba-37ee-4768-bedb-03e0aa8aab98",
+      "Name": "binlog转储02-全部库表回档至新实例-拨测",
+      "SourceFile": "mysql/mysql/data (15).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUDBInstanceByRecovery",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "ModifyUDBBinlogBackupStrategy",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证～切掉第一个binlog",
+          "CmdList": [
+            "flush logs;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证01 - 建库",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02 - 建表",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03 - 插数据",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证～获取权限01  ",
+          "CmdList": [
+            "update mysql.user set Super_priv='Y' where user='root';",
+            "flush privileges;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证～命令使本地binlog不可用",
+          "CmdList": [
+            "purge binary logs to 'mysql-bin.000002';"
+          ]
+        },
+        {
+          "StepName": "CRUD验证～确认使用远端Binlog",
+          "CmdList": [
+            "show binary logs;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证～确保有数据",
+          "CmdList": [
+            "select * from users;"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "cbfd2f14-46ab-4c26-8faa-76cda675b065",
+      "Name": "binlog转储03-具体库表回档至新实例-拨测",
+      "SourceFile": "mysql/mysql/data (15).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUDBInstanceByRecovery",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "ModifyUDBBinlogBackupStrategy",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证～切掉第一个binlog",
+          "CmdList": [
+            "flush logs;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证01 - 建库",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02 - 建表",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03 - 插数据",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证～获取权限01  ",
+          "CmdList": [
+            "update mysql.user set Super_priv='Y' where user='root';",
+            "flush privileges;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证～命令使本地binlog不可用",
+          "CmdList": [
+            "purge binary logs to 'mysql-bin.000002';"
+          ]
+        },
+        {
+          "StepName": "CRUD验证～确认使用远端Binlog",
+          "CmdList": [
+            "show binary logs;"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "b5f59755-49b2-434e-8e15-219f37709ebe",
+      "Name": "lfwtest-quatity测试",
+      "SourceFile": "mysql/mysql/data (12).json",
+      "Priority": "P0",
+      "Features": [
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "67e3c310-89ea-4fe5-8ce2-563878697ce0",
+      "Name": "lfwtest-临时测试",
+      "SourceFile": "mysql/mysql/data (12).json",
+      "Priority": "P0",
+      "Features": [
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "AddUDACUMongoDBClusters",
+        "CreateUHostInstanceFromSnapshot"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "80c7d818-cb11-432e-8d91-a37e05f3b038",
+      "Name": "mongo-api覆盖-新-新机型",
+      "SourceFile": "mongo/mongo/data (10).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "升降级/规格/磁盘",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUMongoDBCluster",
+        "CreateUMongoDBConfigTemplate",
+        "CreateUMongoDBReplSet",
+        "DeleteUMongoDBBackupData",
+        "DeleteUMongoDBConfigTemplate",
+        "DeleteUMongoDBReplSet",
+        "DescribeUMongoDBBackupMethod",
+        "DescribeUMongoDBBackupUsage",
+        "DescribeUMongoDBInstance",
+        "GetResourceConfigInfo",
+        "GetUMongoDBCfgTempItem",
+        "GetUMongoDBClusterConfig",
+        "GetUMongoDBInstanceResizePrice",
+        "GetUMongoDBReplSetPrice",
+        "GetUMongoDBReplSetScalePrice",
+        "GetUMongoDBShardedClusterPrice",
+        "ListUMongoDBBackup",
+        "ListUMongoDBConfigTemplate",
+        "ListUMongoDBInstances",
+        "ListUMongoDBMachineType",
+        "ListUMongoDBRecover",
+        "ListUMongoDBRestore",
+        "ListUMongoDBVersion",
+        "ModifyUMongoDBAttribute",
+        "ModifyUMongoDBCfgTempItem",
+        "ModifyUMongoDBClusterConfig",
+        "StopUMongoDBBackup",
+        "StopUMongoDBCluster"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "ad45aae2-84d1-413b-985a-63ec4e0d45c7",
+      "Name": "mongo-跨地域备份",
+      "SourceFile": "mongo/mongo/data (10).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复"
+      ],
+      "UDBAPIs": [
+        "BackupUMongoDBCluster",
+        "CreateUMongoDBReplSet",
+        "DeleteUMongoDBReplSet",
+        "DescribeUMongoDBBackupURL",
+        "DescribeUMongoDBInstance",
+        "GetUMongoDBCrossBackupStrategy",
+        "ListUMongoDBBackup",
+        "ListUMongoDBCrossBackup",
+        "ModifyUMongoDBCrossBackupStrategy",
+        "RestoreUMongoDBReplsetByCB",
+        "StopUMongoDBCluster"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "dfad54cf-3c46-4a0f-9dd4-e0249d8724d8",
+      "Name": "mysql增加ssl自动化",
+      "SourceFile": "mysql/mysql/data (12).json",
+      "Priority": "P0",
+      "Features": [
+        "SSL",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "ModifyUDBInstanceSSL",
+        "PoweroffUHostInstance",
+        "RestartUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "crud-登录实例-确保实例内部ssl和外部一致",
+          "CmdList": [
+            "SELECT VARIABLE_NAME, VARIABLE_VALUE FROM performance_schema.global_variables WHERE VARIABLE_NAME IN ('have_openssl','have_ssl');"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "ce70c7b8-c274-4269-a9c4-f8c78211edb0",
+      "Name": "mysql补充-取消备份",
+      "SourceFile": "mysql/mysql/data (12).json",
+      "Priority": "P2",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GeneralStopUDBInstance",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "496a8d84-a24e-4b72-af35-89eb16a44323",
+      "Name": "shell取样器测试",
+      "SourceFile": "mysql/mysql/data (12).json",
+      "Priority": "P0",
+      "Features": null,
+      "UDBAPIs": [],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "8fd98f96-1769-486f-8d24-af51965d9e0a",
+      "Name": "shell测试",
+      "SourceFile": "mysql/mysql/data (11).json",
+      "Priority": "P0",
+      "Features": null,
+      "UDBAPIs": [],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "c018980b-14b2-4840-b2a5-b62de2efa388",
+      "Name": "udbproxy综合测试",
+      "SourceFile": "proxy/proxy/data (8).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "数据库代理",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "AddUDBProxyFlowCtrlRule",
+        "AddUDBProxyNode",
+        "AddUDBProxyReplicaDB",
+        "AddUDBProxySQLRouter",
+        "BindAlertStrategy",
+        "CreateUDBInstance",
+        "CreateUDBProxy",
+        "CreateUDBSlave",
+        "DeleteUDBInstance",
+        "DeleteUDBProxy",
+        "DeleteUDBProxyFlowCtrlRule",
+        "DeleteUDBProxyNode",
+        "DeleteUDBProxySQLRouter",
+        "DescribeUDBInstanceState",
+        "DescribeUDBProxy",
+        "DisableUDBProxyFlowCtrlRule",
+        "DisableUDBProxySQLRouter",
+        "EnableUDBProxyFlowCtrlRule",
+        "EnableUDBProxySQLRouter",
+        "GetResourceConfigInfo",
+        "ListAlertStrategy",
+        "ListUDBParamTemplate",
+        "ListUDBProxyInstanceByDB",
+        "ModifyUDBProxyAttribute",
+        "ModifyUDBProxyFlowCtrlRule",
+        "ModifyUDBProxyParam",
+        "ModifyUDBProxyReadWeight",
+        "ModifyUDBProxySQLRouter",
+        "RemoveUDBProxyReplicaDB",
+        "ResizeUDBProxy",
+        "RestartUDBProxy",
+        "StartUDBProxy",
+        "StopUDBInstance",
+        "StopUDBProxy",
+        "UnBindAlertStrategy"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "587248ef-7c80-48e4-a690-6a5b51461906",
+      "Name": "udbproxy综合测试-5月",
+      "SourceFile": "proxy/proxy/data (8).json",
+      "Priority": "P0",
+      "Features": [
+        "从库/HA",
+        "数据库代理",
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "AddUDBProxyReplicaDB",
+        "CreateUDBInstance",
+        "CreateUDBProxy",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DeleteUDBProxy",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUDBProxy",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListAlertStrategy",
+        "ListUDBParamTemplate",
+        "ListUDBProxyInstanceByDB",
+        "ModifyUDBProxyParam",
+        "ModifyUDBProxyReadWeight",
+        "StopUDBInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "登录mysql查看链接分布",
+          "CmdList": [
+            "show processlist;"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "eaef4964-3bc5-4c34-abe5-80a42b83cb6e",
+      "Name": "udbproxy综合测试-Quatity",
+      "SourceFile": "proxy/proxy/data (8).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "数据库代理",
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "AddUDBProxyFlowCtrlRule",
+        "AddUDBProxyNode",
+        "AddUDBProxyReplicaDB",
+        "AddUDBProxySQLRouter",
+        "BindAlertStrategy",
+        "CreateUDBInstance",
+        "CreateUDBProxy",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DeleteUDBProxy",
+        "DeleteUDBProxyFlowCtrlRule",
+        "DeleteUDBProxyNode",
+        "DeleteUDBProxySQLRouter",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUDBProxy",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "DisableUDBProxyFlowCtrlRule",
+        "DisableUDBProxySQLRouter",
+        "EnableUDBProxyFlowCtrlRule",
+        "EnableUDBProxySQLRouter",
+        "ListAlertStrategy",
+        "ListUDBParamTemplate",
+        "ListUDBProxyInstanceByDB",
+        "ModifyUDBProxyAttribute",
+        "ModifyUDBProxyFlowCtrlRule",
+        "ModifyUDBProxyParam",
+        "ModifyUDBProxyReadWeight",
+        "ModifyUDBProxySQLRouter",
+        "PoweroffUHostInstance",
+        "RemoveUDBProxyReplicaDB",
+        "ResizeUDBProxy",
+        "RestartUDBProxy",
+        "StartUDBProxy",
+        "StopUDBInstance",
+        "StopUDBProxy",
+        "TerminateUHostInstance",
+        "UnBindAlertStrategy"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "e709fe6b-bce0-4260-8b1a-a91cdd5dab8d",
+      "Name": "udbproxy综合测试-告警策略自动化",
+      "SourceFile": "proxy/proxy/data (8).json",
+      "Priority": "P0",
+      "Features": [
+        "从库/HA",
+        "数据库代理",
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUDBProxy",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DeleteUDBProxy",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListAlertStrategy",
+        "ListUDBParamTemplate",
+        "ListUDBProxyInstanceByDB",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "89606b1d-6519-43a8-ac2f-fd8ef5b35a2a",
+      "Name": "udbproxy综合测试-接入Nuwa",
+      "SourceFile": "proxy/proxy/data (8).json",
+      "Priority": "P0",
+      "Features": [
+        "从库/HA",
+        "数据库代理",
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUDBProxy",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DeleteUDBProxy",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListAlertStrategy",
+        "ListUDBParamTemplate",
+        "ListUDBProxyInstanceByDB",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "f6fd5df2-9fd2-4c24-87ad-11ee6c8c0dd1",
+      "Name": "udbproxy综合测试-绑定多节点",
+      "SourceFile": "proxy/proxy/data (8).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "数据库代理",
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "AddUDBProxyFlowCtrlRule",
+        "AddUDBProxyNode",
+        "AddUDBProxyReplicaDB",
+        "AddUDBProxySQLRouter",
+        "BindAlertStrategy",
+        "CreateUDBInstance",
+        "CreateUDBProxy",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DeleteUDBProxy",
+        "DeleteUDBProxyFlowCtrlRule",
+        "DeleteUDBProxyNode",
+        "DeleteUDBProxySQLRouter",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUDBProxy",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "DisableUDBProxyFlowCtrlRule",
+        "DisableUDBProxySQLRouter",
+        "EnableUDBProxyFlowCtrlRule",
+        "EnableUDBProxySQLRouter",
+        "ListAlertStrategy",
+        "ListUDBParamTemplate",
+        "ListUDBProxyInstanceByDB",
+        "ModifyUDBProxyAttribute",
+        "ModifyUDBProxyFlowCtrlRule",
+        "ModifyUDBProxyParam",
+        "ModifyUDBProxyReadWeight",
+        "ModifyUDBProxySQLRouter",
+        "PoweroffUHostInstance",
+        "RemoveUDBProxyReplicaDB",
+        "ResizeUDBProxy",
+        "RestartUDBProxy",
+        "StartUDBProxy",
+        "StopUDBInstance",
+        "StopUDBProxy",
+        "TerminateUHostInstance",
+        "UnBindAlertStrategy"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "c100ed35-00df-4c30-bb53-ab77063ae155",
+      "Name": "临时实验=lfwtest",
+      "SourceFile": "mysql/mysql/data (12).json",
+      "Priority": "P0",
+      "Features": [
+        "实例内 SQL 校验"
+      ],
+      "UDBAPIs": [],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01 - copy",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "ac30b25e-af04-43b3-8395-ad0bcdeb12c8",
+      "Name": "临时方案-定时删除资源（uhost，mysql。mongo，pg，sqlserver）",
+      "SourceFile": "mysql/mysql/data (17).json",
+      "Priority": "P0",
+      "Features": [
+        "定时任务"
+      ],
+      "UDBAPIs": [
+        "DescribeImage"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "2d490baa-81dd-4727-87be-6607c65a45fc",
+      "Name": "从库实例计费验证",
+      "SourceFile": "mysql/mysql/data (17).json",
+      "Priority": "P0",
+      "Features": [
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "DeleteUDBInstance",
+        "DescribeUDBInstancePrice",
+        "DescribeUDBInstanceState",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "StopUDBInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "dfd467e0-b5e6-4fba-a376-10f321cf0c40",
+      "Name": "共享型实例-从库测试",
+      "SourceFile": "mysql/mysql/data (13).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "PromoteUDBSlave",
+        "ResizeUDBInstance",
+        "RestartUDBInstance",
+        "StartUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "555004bc-4643-4167-a89a-4a716e6d9a90",
+      "Name": "共享型实例-单点测试",
+      "SourceFile": "mysql/mysql/data (13).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "日志/日志包",
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBinlogBackupStrategy",
+        "DescribeUDBInstanceLog",
+        "DescribeUDBInstanceState",
+        "DescribeUDBLocalLogStrategy",
+        "DescribeUHostInstance",
+        "DescribeUserOperationHistory",
+        "DescribeVPC",
+        "GetUDBBinlogTime",
+        "ListUDBParamTemplate",
+        "ModifyTag",
+        "ModifyUDBBinlogBackupStrategy",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpdateUDBLocalLogStrategy"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "ad78688d-08a4-4893-95df-8fb5fe6eb66a",
+      "Name": "内核自动化(vm)",
+      "SourceFile": "mysql/mysql/data (13).json",
+      "Priority": "P0",
+      "Features": null,
+      "UDBAPIs": [
+        "CreateUHostInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUHostInstance",
+        "DescribeVPC"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "0f8d714a-ef31-493d-996d-faab4cc3726d",
+      "Name": "内核自动化(vm)-04-iperf",
+      "SourceFile": "mysql/mysql/data (13).json",
+      "Priority": "P0",
+      "Features": null,
+      "UDBAPIs": [
+        "CreateUHostInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUHostInstance",
+        "DescribeVPC"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "d4d288fb-e29f-457d-a946-87ebb808ff37",
+      "Name": "内核自动化(vm)-新",
+      "SourceFile": "mysql/mysql/data (13).json",
+      "Priority": "P0",
+      "Features": null,
+      "UDBAPIs": [
+        "CreateUHostInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUHostInstance",
+        "DescribeVPC"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "f6eb817b-9ff0-42a1-a5ee-efec9fdd9d9f",
+      "Name": "内核自动化(物理机)",
+      "SourceFile": "mysql/mysql/data (12).json",
+      "Priority": "P0",
+      "Features": null,
+      "UDBAPIs": [],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "60846b85-3570-4368-b648-c19762343f28",
+      "Name": "分片集全量回归测试01-Quatiity",
+      "SourceFile": "mongo/mongo/data (10).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "日志/日志包",
+        "升降级/规格/磁盘"
+      ],
+      "UDBAPIs": [
+        "BackupUMongoDBCluster",
+        "BackupUMongoDBLog",
+        "CreateUMongoDBShardedCluster",
+        "DeleteUMongoDBPackageInfo",
+        "DeleteUMongoDBShardedCluster",
+        "DescribeUMongoDBBackupURL",
+        "DescribeUMongoDBInstance",
+        "GetUMongoDBBackupParam",
+        "GetUMongoDBLog",
+        "GetUMongoDBShardedClusterScalePrice",
+        "ListUMongoDBBackup",
+        "ListUMongoDBLogPackage",
+        "ListUMongoDBMachineSpecByCluster",
+        "ListUMongoDBMonitorItems",
+        "ModifyUMongoDBAdminPassword",
+        "ModifyUMongoDBBackupParam",
+        "ResizeUMongoDBInstance",
+        "RestartUMongoDBCluster",
+        "RestoreUMongoDBShardedCluster",
+        "StartUMongoDBCluster",
+        "StopUMongoDBCluster"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "d80d9cbf-cd02-412d-bbfa-8cf8ad6d2984",
+      "Name": "分片集全量回归测试01-新-新机型",
+      "SourceFile": "mongo/mongo/data (10).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "日志/日志包",
+        "升降级/规格/磁盘",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUMongoDBCluster",
+        "BackupUMongoDBLog",
+        "CreateUMongoDBShardedCluster",
+        "DeleteUMongoDBPackageInfo",
+        "DeleteUMongoDBShardedCluster",
+        "DescribeUMongoDBBackupURL",
+        "DescribeUMongoDBInstance",
+        "GetUMongoDBBackupParam",
+        "GetUMongoDBLog",
+        "GetUMongoDBShardedClusterScalePrice",
+        "ListUMongoDBBackup",
+        "ListUMongoDBLogPackage",
+        "ListUMongoDBMachineSpecByCluster",
+        "ListUMongoDBMonitorItems",
+        "ModifyUMongoDBAdminPassword",
+        "ModifyUMongoDBBackupParam",
+        "ResizeUMongoDBInstance",
+        "RestartUMongoDBCluster",
+        "RestoreUMongoDBShardedCluster",
+        "StartUMongoDBCluster",
+        "StopUMongoDBCluster"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "20d520b1-8e33-4c03-bbc4-49b5a3bb75ad",
+      "Name": "分片集全量回归测试02-新-新机型",
+      "SourceFile": "mongo/mongo/data (10).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "日志/日志包",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUMongoDBLog",
+        "CreateUMongoDBShardedCluster",
+        "DeleteUMongoDBPackageInfo",
+        "DeleteUMongoDBShardedCluster",
+        "DescribeUMongoDBBackupURL",
+        "DescribeUMongoDBInstance",
+        "GetUMongoDBBackupParam",
+        "GetUMongoDBLog",
+        "ListUMongoDBLogPackage",
+        "ModifyUMongoDBAdminPassword",
+        "ModifyUMongoDBBackupParam",
+        "RestartUMongoDBCluster",
+        "ScaleUMongoDBShardedCluster",
+        "StartUMongoDBCluster",
+        "StopUMongoDBCluster"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "16619307-3a32-4421-9eef-2d9c476b3c27",
+      "Name": "分片集全量回归测试03",
+      "SourceFile": "mongo/mongo/data (10).json",
+      "Priority": "P0",
+      "Features": [
+        "计费项",
+        "参数模板"
+      ],
+      "UDBAPIs": [
+        "CreateUMongoDBConfigTemplate",
+        "CreateUMongoDBShardedCluster",
+        "DeleteUMongoDBConfigTemplate",
+        "DeleteUMongoDBShardedCluster",
+        "DescribeUMongoDBInstance",
+        "GetResourceConfigInfo",
+        "GetUMongoDBCfgTempItem",
+        "GetUMongoDBClusterConfig",
+        "ModifyUMongoDBCfgTempItem",
+        "ModifyUMongoDBClusterConfig",
+        "RestartUMongoDBCluster",
+        "StartUMongoDBCluster",
+        "StopUMongoDBCluster"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "8559fb4f-b012-4153-baec-91d15969f2c7",
+      "Name": "分片集全量回归测试03-新机型",
+      "SourceFile": "mongo/mongo/data (10).json",
+      "Priority": "P0",
+      "Features": [
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUMongoDBConfigTemplate",
+        "CreateUMongoDBShardedCluster",
+        "DeleteUMongoDBConfigTemplate",
+        "DeleteUMongoDBShardedCluster",
+        "DescribeUMongoDBInstance",
+        "GetResourceConfigInfo",
+        "GetUMongoDBCfgTempItem",
+        "GetUMongoDBClusterConfig",
+        "ModifyUMongoDBCfgTempItem",
+        "ModifyUMongoDBClusterConfig",
+        "RestartUMongoDBCluster",
+        "StartUMongoDBCluster",
+        "StopUMongoDBCluster"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "d3a15800-36a2-4759-98c2-2ce1fc4c22bc",
+      "Name": "创建升降级01-存转存-拨测",
+      "SourceFile": "mysql/mysql/data (20).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpgradeUDBInstanceToHA"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "4168ffcc-30be-4812-ac09-d12548254474",
+      "Name": "创建升降级02-存转存-8.0-拨测",
+      "SourceFile": "mysql/mysql/data (20).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpgradeUDBInstanceToHA"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "349ed6ca-9425-49ee-86d8-0a9d369af61d",
+      "Name": "创建升降级03-存转存-海外云盘-8.0-拨测",
+      "SourceFile": "mysql/mysql/data (19).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceConfigInfo",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpgradeUDBInstanceToHA"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "cb57f8de-bd21-4c11-aea4-0aca0003f0d9",
+      "Name": "创建升降级04-存转存-海外云盘-拨测",
+      "SourceFile": "mysql/mysql/data (19).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "c71ff13d-e181-4c82-a6a0-72eff53b06c7",
+      "Name": "创建升降级05-存转存-跨可用区-拨测",
+      "SourceFile": "mysql/mysql/data (19).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "跨可用区",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "3be23d1d-d73c-4b19-b2fe-76c1fdb1a16c",
+      "Name": "创建升降级06-存转新-单点-拨测",
+      "SourceFile": "mysql/mysql/data (20).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpgradeUDBInstanceToHA"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "7d8c9b83-f9ea-428b-89ea-bff2b2c505dd",
+      "Name": "创建升降级07-存转新-单点-拨测",
+      "SourceFile": "mysql/mysql/data (20).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpgradeUDBInstanceToHA"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "763261b0-84bc-47b6-9c9a-e15ba14b111c",
+      "Name": "创建升降级08-存转新-HA-拨测",
+      "SourceFile": "mysql/mysql/data (19).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "a161e83b-c6c4-475a-b32f-9a9a586a54d7",
+      "Name": "创建升降级09-存转新-HA-拨测",
+      "SourceFile": "mysql/mysql/data (19).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "81fe8fc0-9f73-4628-bacd-38fb86eeb1c2",
+      "Name": "创建升降级10-存转新-跨可用区-拨测",
+      "SourceFile": "mysql/mysql/data (19).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "跨可用区",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "5f7ce8df-a779-4d67-893c-a8b25751203d",
+      "Name": "创建升降级11-存转新-HA-跨可用区-拨测",
+      "SourceFile": "mysql/mysql/data (18).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "跨可用区",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "6ab9ae87-98ec-4ab1-a3ac-27454949eba1",
+      "Name": "创建升降级12-存转新-海外云盘-单点-拨测",
+      "SourceFile": "mysql/mysql/data (19).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpgradeUDBInstanceToHA"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "44d6aa37-3b42-4ec6-81c9-9058d5bf60fe",
+      "Name": "创建升降级13-存转新-海外云盘-单点-拨测",
+      "SourceFile": "mysql/mysql/data (19).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpgradeUDBInstanceToHA"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "a0e6a5d1-84c3-4f42-be67-1448f7e8fafa",
+      "Name": "创建升降级14-存转新-海外云盘-HA-拨测",
+      "SourceFile": "mysql/mysql/data (19).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "e4ab3834-b303-43f2-8e87-4a38feb20f34",
+      "Name": "创建升降级15-存转新-海外云盘-HA-拨测",
+      "SourceFile": "mysql/mysql/data (19).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceConfigInfo",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "ece9c60d-d4da-481a-8ab5-1c10fd7fb197",
+      "Name": "创建升降级补充-新转新-磁盘热升级-拨测",
+      "SourceFile": "mysql/mysql/data (13).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "fe19c7ca-0a38-4e60-ba2f-8bd9f06f2533",
+      "Name": "创建升降级补充01-存转存-关机升降级-拨测",
+      "SourceFile": "mysql/mysql/data (13).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "资源回收",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "a2e3e095-010a-407f-9a02-62ac704a12b2",
+      "Name": "创建升降级补充02-存转新-关机升降级-拨测",
+      "SourceFile": "mysql/mysql/data (13).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "2873e4a2-a331-4ab4-8f37-9500b2976b3a",
+      "Name": "副本集全量回归测试-Quatity",
+      "SourceFile": "mongo/mongo/data (10).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "日志/日志包",
+        "升降级/规格/磁盘"
+      ],
+      "UDBAPIs": [
+        "BackupUMongoDBCluster",
+        "BackupUMongoDBLog",
+        "CreateUMongoDBReplSet",
+        "DeleteUMongoDBPackageInfo",
+        "DeleteUMongoDBReplSet",
+        "DescribeUMongoDBBackupURL",
+        "DescribeUMongoDBInstance",
+        "GetUMongoDBBackupParam",
+        "GetUMongoDBLog",
+        "GetUMongoDBRecoverTimeRange",
+        "ListUMongoDBBackup",
+        "ListUMongoDBLogPackage",
+        "ModifyUMongoDBAdminPassword",
+        "ModifyUMongoDBBackupParam",
+        "RecoverUMongoDBReplSet",
+        "ResizeUMongoDBInstance",
+        "RestartUMongoDBCluster",
+        "RestoreUMongoDBReplSet",
+        "ScaleUMongoDBReplicaSet",
+        "StartUMongoDBCluster",
+        "StopUMongoDBCluster"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "7c76cb16-0fda-46bd-916b-b687d8e395e6",
+      "Name": "副本集全量回归测试-新-新机型",
+      "SourceFile": "mongo/mongo/data (10).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "日志/日志包",
+        "升降级/规格/磁盘",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUMongoDBCluster",
+        "BackupUMongoDBLog",
+        "CreateUMongoDBReplSet",
+        "DeleteUMongoDBPackageInfo",
+        "DeleteUMongoDBReplSet",
+        "DescribeUMongoDBBackupURL",
+        "DescribeUMongoDBInstance",
+        "GetUMongoDBBackupParam",
+        "GetUMongoDBLog",
+        "GetUMongoDBRecoverTimeRange",
+        "ListUMongoDBBackup",
+        "ListUMongoDBLogPackage",
+        "ModifyUMongoDBAdminPassword",
+        "ModifyUMongoDBBackupParam",
+        "RecoverUMongoDBReplSet",
+        "ResizeUMongoDBInstance",
+        "RestartUMongoDBCluster",
+        "RestoreUMongoDBReplSet",
+        "ScaleUMongoDBReplicaSet",
+        "StartUMongoDBCluster",
+        "StopUMongoDBCluster"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "5373e5b6-4c26-4cbf-b657-9cdb20ad2389",
+      "Name": "单点实例计费验证",
+      "SourceFile": "mysql/mysql/data (17).json",
+      "Priority": "P0",
+      "Features": [
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "DeleteUDBInstance",
+        "DescribeUDBInstancePrice",
+        "DescribeUDBInstanceState",
+        "GetOrderDetailInfo",
+        "ListUDBParamTemplate",
+        "StopUDBInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "cd9791b5-f202-4a0c-a538-de529dc29fc8",
+      "Name": "只读从库场景覆盖01-拨测",
+      "SourceFile": "mysql/mysql/data (18).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "PromoteUDBSlave",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "7255345c-7dbc-4d68-a8b4-5c3fa725faec",
+      "Name": "只读从库场景覆盖02-拨测",
+      "SourceFile": "mysql/mysql/data (18).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "PromoteUDBSlave",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "2039098c-61a3-4dc7-a963-8b9b63648067",
+      "Name": "只读从库场景覆盖03-拨测",
+      "SourceFile": "mysql/mysql/data (18).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "PromoteUDBSlave",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "e6f87a85-c8e1-4763-9e7d-9361eca63854",
+      "Name": "只读从库场景覆盖04-拨测",
+      "SourceFile": "mysql/mysql/data (18).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "PromoteUDBSlave",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "be273fb8-9721-4a19-ad66-5c1617cbb1ac",
+      "Name": "只读从库场景覆盖05-拨测",
+      "SourceFile": "mysql/mysql/data (18).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "PromoteUDBSlave",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "构造高可用异常",
+          "CmdList": [
+            "reset master;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Bob')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Cob' where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Cob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "4dff5b1d-146f-485a-b372-bd988a251e3e",
+      "Name": "只读从库场景覆盖06-跨可用区-拨测",
+      "SourceFile": "mysql/mysql/data (18).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "跨可用区",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "PromoteUDBSlave",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "dd899b33-1dea-4e3e-b4bf-d82479d93782",
+      "Name": "告警策略自动化",
+      "SourceFile": "mysql/mysql/data (11).json",
+      "Priority": "P0",
+      "Features": [
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02-建表",
+          "CmdList": [
+            "CREATE TABLE bigdata (content LONGTEXT);"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03-构造数据",
+          "CmdList": [
+            "INSERT INTO bigdata(content) SELECT REPEAT('x', 1024 * 1024) FROM information_schema.columns a, information_schema.columns b LIMIT 2000;"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "f4d72d92-b874-4d3a-8249-c9be11184460",
+      "Name": "基础回归验证01-拨测",
+      "SourceFile": "mysql/mysql/data (17).json",
+      "Priority": "P0",
+      "Features": [
+        "SSL",
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetMetric",
+        "GetResourceConfigInfo",
+        "ListUDBParamTemplate",
+        "ModifyUDBInstanceName",
+        "ModifyUDBInstancePassword",
+        "ModifyUDBInstanceRemarkName",
+        "ModifyUDBInstanceSSL",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "RestartUDBInstance",
+        "StartUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "d0027b15-ec45-440b-a0d7-2492c4b8bec9",
+      "Name": "基础回归验证06-拨测-补充",
+      "SourceFile": "mysql/mysql/data (13).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "日志/日志包",
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BindAlarmTemplate",
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBinlogBackupStrategy",
+        "DescribeUDBInstanceLog",
+        "DescribeUDBInstanceState",
+        "DescribeUDBLocalLogStrategy",
+        "DescribeUHostInstance",
+        "DescribeUserOperationHistory",
+        "DescribeVPC",
+        "GetAlarmTemplateList",
+        "GetUDBBinlogTime",
+        "ListUDBParamTemplate",
+        "ModifyTag",
+        "ModifyUDBBinlogBackupStrategy",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpdateUDBLocalLogStrategy"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "240b47a3-fa40-4f3d-a358-75370a2729b4",
+      "Name": "备份回档场景覆盖-全库表回档新实例-物理备份-拨测",
+      "SourceFile": "mysql/mysql/data (16).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUDBInstanceByRecovery",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "delete from test.users where name = 'Alice'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "3c349b21-eef4-4b06-8525-b2afafdf4274",
+      "Name": "备份回档场景覆盖-全库表回档新实例-逻辑备份-拨测",
+      "SourceFile": "mysql/mysql/data (18).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUDBInstanceByRecovery",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "delete from test.users where name = 'Alice'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "12bbf5f4-aeef-4fcd-aae1-73a50e2b4b3b",
+      "Name": "备份回档场景覆盖-具体库表回档新实例-物理备份-拨测",
+      "SourceFile": "mysql/mysql/data (16).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUDBInstanceByRecovery",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "delete from test.users where name = 'Alice'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "5a9e630b-78b2-445b-b669-2e869d127dd9",
+      "Name": "备份回档场景覆盖-具体库表回档新实例-逻辑备份-拨测",
+      "SourceFile": "mysql/mysql/data (18).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUDBInstanceByRecovery",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "delete from test.users where name = 'Alice'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "318e4fed-a321-46f8-bb32-aab6cdde9fc5",
+      "Name": "备份回档场景覆盖-回档至原实例-物理备份-拨测",
+      "SourceFile": "mysql/mysql/data (16).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "RollbackUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "delete from test.users where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "拿到回档后的db名称",
+          "CmdList": [
+            "SHOW DATABASES LIKE 'test_%';"
+          ]
+        },
+        {
+          "StepName": "确保回档后数据正常",
+          "CmdList": [
+            "SELECT * FROM users"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "0ea75760-800f-4396-b087-aa8f402ad06f",
+      "Name": "备份回档场景覆盖-回档至原实例-逻辑备份-拨测",
+      "SourceFile": "mysql/mysql/data (16).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "RollbackUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "delete from test.users where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "拿到回档后的db名称",
+          "CmdList": [
+            "SHOW DATABASES LIKE 'test_%';"
+          ]
+        },
+        {
+          "StepName": "确保回档后数据正常",
+          "CmdList": [
+            "SELECT * FROM users"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "21b4ba73-bbc0-41f7-82aa-817a279f62fd",
+      "Name": "备份回档场景覆盖-跨地域备份-拨测",
+      "SourceFile": "mysql/mysql/data (16).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBBackup",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceBackupURL",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpdateUDBInstanceBackupStrategy"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "38d511a2-70ed-4a0f-a880-e6df8a1d9ed4",
+      "Name": "大版本升级-大小写敏感测试01",
+      "SourceFile": "mysql/mysql/data (15).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "UpgradeUDBMajorVersion",
+        "UpgradeUDBMajorVersionPrecheck"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD01～建立DB",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD02～建立一张表",
+          "CmdList": [
+            "create table if not exists Users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD03～表内插入数据",
+          "CmdList": [
+            "insert into Users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04～查询表数据，查询失败",
+          "CmdList": [
+            "SHOW TABLES LIKE 'users'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05-查询表数据。查询成功",
+          "CmdList": [
+            "select * from Users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04～查询表数据，查询失败",
+          "CmdList": [
+            "SHOW TABLES LIKE 'users'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05-查询表数据。查询成功",
+          "CmdList": [
+            "select * from Users"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "bff0b283-cd72-4d24-a5c8-10184a7c7a91",
+      "Name": "大版本升级-大小写敏感测试02-拨测",
+      "SourceFile": "mysql/mysql/data (15).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpgradeUDBMajorVersion",
+        "UpgradeUDBMajorVersionPrecheck"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD01～建立DB",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD02～建立一张表",
+          "CmdList": [
+            "create table if not exists Users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD03～表内插入数据",
+          "CmdList": [
+            "insert into Users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05-查询大写表数据。查询成功",
+          "CmdList": [
+            "select * from Users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04～查询小写表数据，查询成功",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04～查询表数据，查询成功",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05-查询表数据。查询成功",
+          "CmdList": [
+            "select * from Users"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "91efdd90-49d2-456c-9801-f31ff77335a2",
+      "Name": "大版本升级-大小写敏感测试03-拨测",
+      "SourceFile": "mysql/mysql/data (18).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpgradeUDBMajorVersion",
+        "UpgradeUDBMajorVersionPrecheck"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD01～建立DB",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD02～建立Users表",
+          "CmdList": [
+            "create table if not exists Users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD02～建立users表",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD03～Users表内插入数据",
+          "CmdList": [
+            "insert into Users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD03～users表内插入数据",
+          "CmdList": [
+            "insert into Users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04～升级后区分大小写",
+          "CmdList": [
+            "SHOW VARIABLES LIKE 'lower_case_table_names' "
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "98b6bf3c-a77c-4413-998b-1868fdfd01f7",
+      "Name": "大版本升级-大小写敏感测试04",
+      "SourceFile": "mysql/mysql/data (15).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "ChangeUDBParamGroup",
+        "CreateUDBInstance",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "UpgradeUDBMajorVersion",
+        "UpgradeUDBMajorVersionPrecheck"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD01～建立DB",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD02～建立Users表",
+          "CmdList": [
+            "create table if not exists Users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD02～建立users表",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD03～Users表内插入数据",
+          "CmdList": [
+            "insert into Users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD03～users表内插入数据",
+          "CmdList": [
+            "insert into users (name) values ('Blice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04～升级后区分大小写",
+          "CmdList": [
+            "SHOW VARIABLES LIKE 'lower_case_table_names' "
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "b0bc023a-3d4e-4845-b753-212e680faa56",
+      "Name": "容灾01-主节点机器挂掉",
+      "SourceFile": "mysql/mysql/data (11).json",
+      "Priority": "P0",
+      "Features": null,
+      "UDBAPIs": [],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "9e3c5ad8-fa13-4657-ac25-93c976384ba2",
+      "Name": "容灾01-主节点机器挂掉",
+      "SourceFile": "mysql/mysql/data (11).json",
+      "Priority": "P0",
+      "Features": [
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetMetric",
+        "IDescribeUDBInstance",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StartUHostInstance",
+        "StopUDBInstance",
+        "StopUHostInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "c9e96943-dc09-4e64-9833-0bdf3aa89c4e",
+      "Name": "容灾02-主节点挂掉时，出现复制异常",
+      "SourceFile": "mysql/mysql/data (11).json",
+      "Priority": "P0",
+      "Features": [
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetMetric",
+        "IDescribeUDBInstance",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StartUHostInstance",
+        "StopUDBInstance",
+        "StopUHostInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证02-构造5G数据",
+          "CmdList": [
+            "CREATE DATABASE IF NOT EXISTS test_bigdata",
+            "USE test_bigdata",
+            "CREATE TABLE IF NOT EXISTS big_table (id BIGINT AUTO_INCREMENT PRIMARY KEY, pad VARBINARY(8000)) ENGINE=InnoDB",
+            "DROP PROCEDURE IF EXISTS insert_worker",
+            "CREATE PROCEDURE insert_worker(IN rows_to_insert BIGINT) BEGIN DECLARE i BIGINT DEFAULT 0; SET @pad = REPEAT('a',8000); START TRANSACTION; WHILE i \u003c rows_to_insert DO INSERT INTO big_table(pad) VALUES (@pad); SET i = i + 1; IF i % 10000 = 0 THEN COMMIT; START TRANSACTION; END IF; END WHILE; COMMIT; END",
+            "CALL insert_worker(600000)"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03-构造复制异常",
+          "CmdList": [
+            "reset master;"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "c293ae4d-ab59-4b26-83ed-9e2fa222efa5",
+      "Name": "容灾03-磁盘cpu100%卡死",
+      "SourceFile": "mysql/mysql/data (11).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetMetric",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证02-构造5G数据 - copy",
+          "CmdList": [
+            "CREATE DATABASE IF NOT EXISTS test_bigdata",
+            "USE test_bigdata",
+            "CREATE TABLE IF NOT EXISTS big_table (id BIGINT AUTO_INCREMENT PRIMARY KEY, pad VARBINARY(8000)) ENGINE=InnoDB",
+            "DROP PROCEDURE IF EXISTS insert_worker",
+            "CREATE PROCEDURE insert_worker(IN rows_to_insert BIGINT) BEGIN DECLARE i BIGINT DEFAULT 0; SET @pad = REPEAT('a',8000); START TRANSACTION; WHILE i \u003c rows_to_insert DO INSERT INTO big_table(pad) VALUES (@pad); SET i = i + 1; IF i % 10000 = 0 THEN COMMIT; START TRANSACTION; END IF; END WHILE; COMMIT; END",
+            "CALL insert_worker(600000)"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "9a0df8b1-2f4e-487e-908b-b83bc6ab031b",
+      "Name": "容灾04-cpu100%卡死",
+      "SourceFile": "mysql/mysql/data (11).json",
+      "Priority": "P0",
+      "Features": [
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetMetric",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpdateUDBInstanceParamGroup"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD-创建sbtest",
+          "CmdList": [
+            "CREATE DATABASE sbtest;"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "3f5052d2-e24c-4ba0-91ba-d0a130b95f05",
+      "Name": "容灾05-链接数耗尽",
+      "SourceFile": "mysql/mysql/data (11).json",
+      "Priority": "P0",
+      "Features": [
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetMetric",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpdateUDBInstanceParamGroup"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "3d7b7bc1-7bc7-4d88-8add-78a606472449",
+      "Name": "容灾06非running状态不触发自动容灾-",
+      "SourceFile": "mysql/mysql/data (11).json",
+      "Priority": "P0",
+      "Features": [
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetMetric",
+        "IDescribeUDBInstance",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StartUHostInstance",
+        "StopUDBInstance",
+        "StopUHostInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "ace856a2-e330-41cc-8523-960ad9b7c644",
+      "Name": "容灾测试-登录虚拟机",
+      "SourceFile": "mysql/mysql/data (11).json",
+      "Priority": "P0",
+      "Features": [
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "IDescribeUDBInstance",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "e14fa676-5d5a-41d5-9562-fd765d6bc349",
+      "Name": "宿主机ip测试",
+      "SourceFile": "mysql/mysql/data (12).json",
+      "Priority": "P0",
+      "Features": null,
+      "UDBAPIs": [
+        "DescribeUDBInstanceState"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "33d57659-c2e5-4cd4-896f-f38c2ac7f80e",
+      "Name": "小版本升级07-HA-新实例-拨测-跨可用区",
+      "SourceFile": "mysql/mysql/data (15).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "跨可用区",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "RestartUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpgradeUDBVersion"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "54d8d9eb-d089-43bc-9750-8e71c74c9235",
+      "Name": "批量升降级场景覆盖01-拨测",
+      "SourceFile": "mysql/mysql/data (16).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CheckUDBResizeInBatch",
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetUDBResizePrecheck",
+        "GetUDBResizeTask",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StartUDBTask",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "14ebf375-75d9-40f4-aef9-8aa9e68c9f84",
+      "Name": "批量升降级场景覆盖02-拨测",
+      "SourceFile": "mysql/mysql/data (16).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CheckUDBResizeInBatch",
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetUDBResizePrecheck",
+        "GetUDBResizeTask",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StartUDBTask",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "6148867d-d4cc-415e-b189-5789b07ffb5c",
+      "Name": "批量升降级场景覆盖03-存量实例-拨测",
+      "SourceFile": "mysql/mysql/data (16).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CheckUDBResizeInBatch",
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetUDBResizePrecheck",
+        "GetUDBResizeTask",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StartUDBTask",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "cf958a1f-e4fc-4bf1-8da2-ab1b85ef5176",
+      "Name": "日志场景覆盖01-拨测",
+      "SourceFile": "mysql/mysql/data (15).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "日志/日志包",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstanceBinlog",
+        "BackupUDBInstanceErrorLog",
+        "BackupUDBInstanceSlowLog",
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DeleteUDBLogPackage",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBinlogBackup",
+        "DescribeUDBInstanceState",
+        "DescribeUDBLogPackage",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "b9880176-502f-49b6-a024-ddeb4e7312bc",
+      "Name": "日志场景覆盖02-拨测",
+      "SourceFile": "mysql/mysql/data (15).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "日志/日志包",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstanceBinlog",
+        "BackupUDBInstanceErrorLog",
+        "BackupUDBInstanceSlowLog",
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DeleteUDBLogPackage",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBinlogBackup",
+        "DescribeUDBInstanceState",
+        "DescribeUDBLogPackage",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "c143e9dd-6927-4544-930a-0ec577dff045",
+      "Name": "日志场景覆盖03-拨测",
+      "SourceFile": "mysql/mysql/data (15).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "日志/日志包",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstanceBinlog",
+        "BackupUDBInstanceErrorLog",
+        "BackupUDBInstanceSlowLog",
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DeleteUDBLogPackage",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBinlogBackup",
+        "DescribeUDBInstanceState",
+        "DescribeUDBLogPackage",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "937c0530-10a9-4e57-aa73-2e6565e2c1d7",
+      "Name": "磁盘热升级01～有memory引擎-拨测",
+      "SourceFile": "mysql/mysql/data (14).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01～建库",
+          "CmdList": [
+            "create database if not exists lfwtest"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02~建表",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100)) engine=memory"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03～确认engine",
+          "CmdList": [
+            "select TABLE_SCHEMA,TABLE_NAME,ENGINE from information_schema.tables where table_schema not in ('information_schema','performance_schema','mysql','test') and engine ='memory';"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "ffa701a9-d8c0-4fb5-a4e0-4941b6df5ee0",
+      "Name": "磁盘热升级02～无memory引擎-拨测",
+      "SourceFile": "mysql/mysql/data (13).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01～建库",
+          "CmdList": [
+            "create database if not exists lfwtest"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02~建表",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03～确认engine",
+          "CmdList": [
+            "select TABLE_SCHEMA,TABLE_NAME,ENGINE from information_schema.tables where table_schema not in ('information_schema','performance_schema','mysql','test') and engine ='memory';"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "22b3c916-041e-4a41-9b0c-e8a00730a7c0",
+      "Name": "磁盘热升级03～高可用异常-拨测",
+      "SourceFile": "mysql/mysql/data (14).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证～获取权限01",
+          "CmdList": [
+            "update mysql.user set Super_priv='Y' where user='root';",
+            "flush privileges;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证01~停止binlog复制",
+          "CmdList": [
+            "set @@session.sql_log_bin=0; "
+          ]
+        },
+        {
+          "StepName": "CRUD验证01～建库",
+          "CmdList": [
+            "create database if not exists lfwtest"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02~建表 ",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "95ffca5f-538d-4b8c-9f6e-7652b8a2779a",
+      "Name": "磁盘热升级04～备份中实例热升级-拨测",
+      "SourceFile": "mysql/mysql/data (14).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01～建库",
+          "CmdList": [
+            "create database if not exists lfwtest"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02~建表 ",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "5a1f01be-8f9a-4368-997b-84a4d41d660e",
+      "Name": "磁盘热升级05～主备延迟超过600s-拨测",
+      "SourceFile": "mysql/mysql/data (14).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证～获取权限01 ",
+          "CmdList": [
+            "update mysql.user set Super_priv='Y' where user='root';",
+            "flush privileges;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证01～拿到备库ip",
+          "CmdList": [
+            "show slave status"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02~登录备库构造异常",
+          "CmdList": [
+            "stop slave;",
+            "change master to master_delay=650;",
+            "start slave;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03~登录主库建库",
+          "CmdList": [
+            "create database if not exists lfwtest"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02~建表 ",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "870be281-64d5-4409-9f47-1f106838b0ac",
+      "Name": "磁盘热升级06～存量实例有memory引擎-拨测",
+      "SourceFile": "mysql/mysql/data (14).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01～建库",
+          "CmdList": [
+            "create database if not exists lfwtest"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02~建表",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100)) engine=memory"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03～确认engine",
+          "CmdList": [
+            "select TABLE_SCHEMA,TABLE_NAME,ENGINE from information_schema.tables where table_schema not in ('information_schema','performance_schema','mysql','test') and engine ='memory';"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "8bf01684-1c52-4f7e-9dc2-6e936cc01fe5",
+      "Name": "磁盘热升级07～存量实例无memory引擎-拨测",
+      "SourceFile": "mysql/mysql/data (14).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01～建库",
+          "CmdList": [
+            "create database if not exists lfwtest"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02~建表",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03～确认engine",
+          "CmdList": [
+            "select TABLE_SCHEMA,TABLE_NAME,ENGINE from information_schema.tables where table_schema not in ('information_schema','performance_schema','mysql','test') and engine ='memory';"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "033d6595-d041-4967-b357-8d7787bfb207",
+      "Name": "磁盘热升级08～存量实例高可用异常-拨测",
+      "SourceFile": "mysql/mysql/data (14).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证～获取权限01",
+          "CmdList": [
+            "update mysql.user set Super_priv='Y' where user='root';",
+            "flush privileges;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证01~停止binlog复制",
+          "CmdList": [
+            "set @@session.sql_log_bin=0; "
+          ]
+        },
+        {
+          "StepName": "CRUD验证01～建库",
+          "CmdList": [
+            "create database if not exists lfwtest"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02~建表 ",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "c3696266-ad88-4bac-bed2-67b245b4c3c5",
+      "Name": "磁盘热升级09～备份中实例热升级-拨测",
+      "SourceFile": "mysql/mysql/data (14).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01～建库",
+          "CmdList": [
+            "create database if not exists lfwtest"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02~建表 ",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "934d8c02-0326-44b9-a3ca-66517d5ffb7e",
+      "Name": "磁盘热升级10～存量实例主备延迟超过600s-拨测",
+      "SourceFile": "mysql/mysql/data (14).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证～获取权限01 ",
+          "CmdList": [
+            "update mysql.user set Super_priv='Y' where user='root';",
+            "flush privileges;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证01～拿到备库ip",
+          "CmdList": [
+            "show slave status"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02~登录备库构造异常",
+          "CmdList": [
+            "stop slave;",
+            "change master to master_delay=650;",
+            "start slave;"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03~登录主库建库",
+          "CmdList": [
+            "create database if not exists lfwtest"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02~建表 ",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "9a9a2063-bfef-4c5b-90b8-c6e6f0f4cfb5",
+      "Name": "自动回收-mongo",
+      "SourceFile": "mongo/mongo/data (10).json",
+      "Priority": "P0",
+      "Features": [
+        "资源回收"
+      ],
+      "UDBAPIs": [
+        "DeleteUMongoDBReplSet",
+        "DeleteUMongoDBShardedCluster",
+        "DescribeUMongoDBInstance",
+        "ListUMongoDBInstances",
+        "StopUMongoDBCluster"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "35c43fd8-0c8f-4ad9-82a7-f48310a10516",
+      "Name": "自动回收-mysql、udbproxy",
+      "SourceFile": "proxy/proxy/data (8).json",
+      "Priority": "P0",
+      "Features": [
+        "从库/HA",
+        "数据库代理",
+        "资源回收"
+      ],
+      "UDBAPIs": [
+        "DeleteUDBInstance",
+        "DeleteUDBProxy",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "ListUDBProxyInstanceByDB",
+        "StopUDBInstance",
+        "StopUDBProxy"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "e3d951aa-718b-4975-9fe0-425dcccbd75f",
+      "Name": "自动回收-pg",
+      "SourceFile": "pgsql/pgsql/data (6).json",
+      "Priority": "P0",
+      "Features": [
+        "从库/HA",
+        "资源回收"
+      ],
+      "UDBAPIs": [
+        "DeleteUPgSQLInstance",
+        "GetUPgSQLInstance",
+        "ListUPgSQLInstance",
+        "StopUPgSQLInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "ebaba769-dfe0-471d-9a1a-45372bd55626",
+      "Name": "自动回收-sqlserver",
+      "SourceFile": "sqlserver/sqlserver/data (9).json",
+      "Priority": "P0",
+      "Features": [
+        "资源回收"
+      ],
+      "UDBAPIs": [
+        "DeleteUDBInstance",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "StopUDBInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "4e688de8-2a3f-4c11-bd4d-966b28349a7e",
+      "Name": "自动扩容",
+      "SourceFile": "mysql/mysql/data (12).json",
+      "Priority": "P0",
+      "Features": [
+        "SSL",
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetMetric",
+        "ListUDBParamTemplate",
+        "ModifyUDBInstanceName",
+        "ModifyUDBInstancePassword",
+        "ModifyUDBInstanceRemarkName",
+        "ModifyUDBInstanceSSL",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "RestartUDBInstance",
+        "StartUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "6f68bf25-e151-41a1-bcbc-753b7663e402",
+      "Name": "跨地域备份巡检",
+      "SourceFile": "mysql/mysql/data (17).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUDBInstanceByCrossBackup",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBInstanceCrossBackup",
+        "ListUDBParamTemplate",
+        "ModifyUDBCrossBackupStrategy",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD～创造large表",
+          "CmdList": [
+            "CREATE DATABASE IF NOT EXISTS test;",
+            "USE test;",
+            "CREATE TABLE large_data_table (id INT AUTO_INCREMENT PRIMARY KEY,data TEXT);",
+            "INSERT INTO large_data_table (data) SELECT REPEAT('A', 10000) FROM (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL SELECT 10) t1, (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL SELECT 10) t2;"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "4a873ec9-4a4d-45d5-8650-64a1ee137c33",
+      "Name": "跨地域备份巡检-new",
+      "SourceFile": "mysql/mysql/data (16).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUDBInstanceByCrossBackup",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBInstanceCrossBackup",
+        "ListUDBParamTemplate",
+        "ModifyUDBCrossBackupStrategy",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD～创造large表",
+          "CmdList": [
+            "CREATE DATABASE IF NOT EXISTS test;",
+            "USE test;",
+            "CREATE TABLE large_data_table (id INT AUTO_INCREMENT PRIMARY KEY,data TEXT);",
+            "INSERT INTO large_data_table (data) SELECT REPEAT('A', 10000) FROM (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL SELECT 10) t1, (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL SELECT 10) t2;"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "aa882f07-aa97-4151-a118-5c77a4408d53",
+      "Name": "重做从库-主从同步-场景覆盖01",
+      "SourceFile": "mysql/mysql/data (12).json",
+      "Priority": "P0",
+      "Features": [
+        "从库/HA",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "RemakeUDBInstance",
+        "RemakeUDBInstancePreCheck"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD01～建立DB",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD02～建立一张表",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD03～表内插入数据",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "root用户添加super权限",
+          "CmdList": [
+            "update mysql.user set Super_priv='Y' where user='root';"
+          ]
+        },
+        {
+          "StepName": "FLUSH PRIVILEGES",
+          "CmdList": [
+            "FLUSH PRIVILEGES;"
+          ]
+        },
+        {
+          "StepName": "登录主库，构造主从数据不一致",
+          "CmdList": [
+            "set @@session.sql_log_bin=0;"
+          ]
+        },
+        {
+          "StepName": "删表",
+          "CmdList": [
+            "drop table users;"
+          ]
+        },
+        {
+          "StepName": "登录从库，确认主从数据不一致",
+          "CmdList": [
+            "select * from users;"
+          ]
+        },
+        {
+          "StepName": "登录从库，确认主从数据一致",
+          "CmdList": [
+            "SHOW TABLES LIKE 'users'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "2b067c9a-6c2f-474e-8bd6-15579435e9f8",
+      "Name": "重做从库-主从同步-场景覆盖01-拨测",
+      "SourceFile": "mysql/mysql/data (15).json",
+      "Priority": "P0",
+      "Features": [
+        "从库/HA",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "RemakeUDBInstance",
+        "RemakeUDBInstancePreCheck"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD01～建立DB",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD02～建立一张表",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD03～表内插入数据",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "root用户添加super权限",
+          "CmdList": [
+            "update mysql.user set Super_priv='Y' where user='root';"
+          ]
+        },
+        {
+          "StepName": "FLUSH PRIVILEGES",
+          "CmdList": [
+            "FLUSH PRIVILEGES;"
+          ]
+        },
+        {
+          "StepName": "登录主库，构造主从数据不一致",
+          "CmdList": [
+            "set @@session.sql_log_bin=0;"
+          ]
+        },
+        {
+          "StepName": "删表",
+          "CmdList": [
+            "drop table users;"
+          ]
+        },
+        {
+          "StepName": "登录从库，确认主从数据不一致",
+          "CmdList": [
+            "select * from users;"
+          ]
+        },
+        {
+          "StepName": "登录从库，确认主从数据一致",
+          "CmdList": [
+            "SHOW TABLES LIKE 'users'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "027327a2-da61-4464-a075-d572aab12f41",
+      "Name": "重做备库场景覆盖-拨测",
+      "SourceFile": "mysql/mysql/data (16).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "资源回收",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "ListUDBParamTemplate",
+        "ModifyUDBInstanceName",
+        "ModifyUDBInstancePassword",
+        "ModifyUDBInstanceRemarkName",
+        "PoweroffUHostInstance",
+        "RemakeUDBInstance",
+        "RemakeUDBInstancePreCheck",
+        "ResizeUDBInstance",
+        "RestartUDBInstance",
+        "StartUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "6d2279f2-6e6d-46d5-93c3-cebb85db30d8",
+      "Name": "高可用实例计费验证",
+      "SourceFile": "mysql/mysql/data (17).json",
+      "Priority": "P0",
+      "Features": [
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "DeleteUDBInstance",
+        "DescribeUDBInstancePrice",
+        "DescribeUDBInstanceState",
+        "GetOrderDetailInfo",
+        "ListUDBParamTemplate",
+        "StopUDBInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "4388429a-aed8-4343-9234-ebe381e1a965",
+      "Name": "高可用实例计费验证-云盘",
+      "SourceFile": "mysql/mysql/data (17).json",
+      "Priority": "P0",
+      "Features": [
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "DeleteUDBInstance",
+        "DescribeUDBInstancePrice",
+        "DescribeUDBInstanceState",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "StopUDBInstance"
+      ],
+      "SQLSteps": null,
+      "Variables": null
+    },
+    {
+      "UUID": "f9d12425-375f-47f4-81e9-5d977f9f9683",
+      "Name": "（单点升高可用）基础回归验证05-拨测",
+      "SourceFile": "mysql/mysql/data (17).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "ResizeUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpgradeUDBInstanceToHA"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "50b8c055-828b-4560-a28b-062ea15cb0d8",
+      "Name": "（只读从库）基础回归验证02-拨测",
+      "SourceFile": "mysql/mysql/data (17).json",
+      "Priority": "P0",
+      "Features": [
+        "升降级/规格/磁盘",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "CreateUDBInstance",
+        "CreateUDBSlave",
+        "CreateUHostInstance",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceConfigInfo",
+        "GetResourceRenewPrice",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "PromoteUDBSlave",
+        "ResizeUDBInstance",
+        "RestartUDBInstance",
+        "StartUDBInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证04",
+          "CmdList": [
+            "select * from users"
+          ]
+        },
+        {
+          "StepName": "CRUD验证05",
+          "CmdList": [
+            "update users set name = 'Bob' where name = 'Alice'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证06",
+          "CmdList": [
+            "delete from users where name = 'Bob'"
+          ]
+        },
+        {
+          "StepName": "CRUD验证07",
+          "CmdList": [
+            "show databases like 'test'"
+          ]
+        }
+      ],
+      "Variables": null
+    },
+    {
+      "UUID": "27feabb6-ec16-40d6-b18f-1cd68c4d2d43",
+      "Name": "（备份）基础回归验证03-拨测",
+      "SourceFile": "mysql/mysql/data (17).json",
+      "Priority": "P0",
+      "Features": [
+        "备份/恢复",
+        "从库/HA",
+        "资源回收",
+        "计费项",
+        "参数模板",
+        "实例内 SQL 校验",
+        "实例创建链路"
+      ],
+      "UDBAPIs": [
+        "BackupUDBInstance",
+        "CreateUDBInstance",
+        "CreateUHostInstance",
+        "DeleteUDBBackup",
+        "DeleteUDBInstance",
+        "DescribeEIP",
+        "DescribeImage",
+        "DescribeSubnet",
+        "DescribeUDBBackup",
+        "DescribeUDBInstance",
+        "DescribeUDBInstanceBackupState",
+        "DescribeUDBInstanceBackupURL",
+        "DescribeUDBInstanceState",
+        "DescribeUHostInstance",
+        "DescribeVPC",
+        "GetResourceConfigInfo",
+        "ListUDBParamTemplate",
+        "PoweroffUHostInstance",
+        "StopUDBInstance",
+        "TerminateUHostInstance",
+        "UpdateUDBInstanceBackupStrategy"
+      ],
+      "SQLSteps": [
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        },
+        {
+          "StepName": "CRUD验证01",
+          "CmdList": [
+            "create database if not exists test"
+          ]
+        },
+        {
+          "StepName": "CRUD验证02",
+          "CmdList": [
+            "create table if not exists users (id int primary key auto_increment, name varchar(100))"
+          ]
+        },
+        {
+          "StepName": "CRUD验证03",
+          "CmdList": [
+            "insert into users (name) values ('Alice')"
+          ]
+        }
+      ],
+      "Variables": null
+    }
+  ]
+}

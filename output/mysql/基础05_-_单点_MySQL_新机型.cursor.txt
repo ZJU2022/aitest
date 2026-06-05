@@ -1,0 +1,1 @@
+@db-automation 请阅读 output/mysql/基础05_-_单点_MySQL_新机型.agent.md ，理解 Nuwa 规则和我的需求后，新写自动化步骤（不要整包克隆旧场景），保存到 output/mysql/基础05_-_单点_MySQL_新机型.json 。写完告诉我。

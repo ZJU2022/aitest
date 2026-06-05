@@ -1,0 +1,1913 @@
+{
+	"ScenarioList": [
+		{
+			"UUID": "27d99a6c-380c-46b6-8173-8183b87a228a",
+			"Name": "基础05 - 单点 MySQL 新机型",
+			"ProductID": "UDB MySQL",
+			"Type": "scenario",
+			"Priority": "P0",
+			"Stepper": [
+				{
+					"ID": "1",
+					"UUID": "6bfb7fd8-e97a-4d67-bbf7-c75cd0d2c6d5",
+					"Name": "拿到DefaultVPC的VPCId",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": [
+						{
+							"Expression": "\"Name\":\\s?\"DefaultVPC\".*?\"VPCId\":\\s?\"(uvnet-\\w+)\"",
+							"ExtractorType": 2,
+							"TargetVariableName": "VPCId",
+							"ExtractorTargetType": 1,
+							"ExtractorProperty": 0
+						}
+					],
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "DescribeVPCResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"DependencyUUID": null,
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "DescribeVPC",
+						"Limit": 500,
+						"Offset": 0,
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "VPC2.0",
+					"ApiName": "DescribeVPC"
+				},
+				{
+					"ID": "2",
+					"UUID": "c8597b8d-8561-4f89-8c62-f3609723056d",
+					"Name": "拿到子网ID",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": [
+						{
+							"Expression": "DataSet.0.SubnetId",
+							"ExtractorType": 1,
+							"TargetVariableName": "SubnetId",
+							"ExtractorTargetType": 1,
+							"ExtractorProperty": 0
+						}
+					],
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "DescribeSubnetResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"1"
+					],
+					"DependencyUUID": [
+						"6bfb7fd8-e97a-4d67-bbf7-c75cd0d2c6d5"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "DescribeSubnet",
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"ShowAvailableIPs": true,
+						"VPCId": "${VPCId}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "VPC2.0",
+					"ApiName": "DescribeSubnet"
+				},
+				{
+					"ID": "3",
+					"UUID": "7c52a46b-01ae-4e15-837f-958bd7ed0a34",
+					"Name": "获取镜像列表",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": [
+						{
+							"Expression": "ImageSet",
+							"ExtractorType": 1,
+							"TargetVariableName": "ImageSet",
+							"ExtractorTargetType": 3,
+							"ExtractorProperty": 0
+						}
+					],
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "DescribeImageResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"2"
+					],
+					"DependencyUUID": [
+						"c8597b8d-8561-4f89-8c62-f3609723056d"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "DescribeImage",
+						"FuncType": "Base",
+						"Limit": 999,
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UHost",
+					"ApiName": "DescribeImage"
+				},
+				{
+					"ID": "4",
+					"UUID": "fe46e05c-bd54-43d7-a742-eee2ab7ad4ef",
+					"Name": "获取指定镜像",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": [
+						{
+							"Expression": "ImageSet.0.ImageId",
+							"ExtractorType": 1,
+							"TargetVariableName": "ImageId_designated",
+							"ExtractorTargetType": 3,
+							"ExtractorProperty": 0
+						}
+					],
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "DescribeImageResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"3"
+					],
+					"DependencyUUID": [
+						"7c52a46b-01ae-4e15-837f-958bd7ed0a34"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "DescribeImage",
+						"ImageId": "${ImageSet|ImageName|Ubuntu 20.04 64位|ImageId}",
+						"ImageType": "Base",
+						"Limit": 999,
+						"OsType": "CentOS",
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UHost",
+					"ApiName": "DescribeImage"
+				},
+				{
+					"ID": "5",
+					"UUID": "fa6916ba-b27e-4fed-8ef3-b88e8c7b44a9",
+					"Name": "创建SSH代理云主机",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": [
+						{
+							"Expression": "UHostIds.0",
+							"ExtractorType": 1,
+							"TargetVariableName": "UHostId_1",
+							"ExtractorTargetType": 1,
+							"ExtractorProperty": 0
+						}
+					],
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "CreateUHostInstanceResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"4"
+					],
+					"DependencyUUID": [
+						"fe46e05c-bd54-43d7-a742-eee2ab7ad4ef"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "CreateUHostInstance",
+						"AutoDataDiskInit": "On",
+						"CPU": "${CPU}",
+						"ChargeType": "Month",
+						"Disks.0.BackupType": "NONE",
+						"Disks.0.Encrypted": false,
+						"Disks.0.IsBoot": "True",
+						"Disks.0.Size": "${Sysd_Size}",
+						"Disks.0.Type": "${Sysd_Type}",
+						"Disks.1.BackupType": "NONE",
+						"Disks.1.Encrypted": false,
+						"Disks.1.IsBoot": "False",
+						"Disks.1.Size": "${DBd_Size}",
+						"Disks.1.Type": "${DBd_Type}",
+						"Features.UNI": false,
+						"HostBinding": false,
+						"HotplugFeature": false,
+						"HpcEnhanced": false,
+						"ImageId": "${ImageId_designated}",
+						"LoginMode": "Password",
+						"MachineType": "${UhostMachineType}",
+						"MaxCount": "${UH_MaxCount}",
+						"Memory": "${Memory}",
+						"MinCount": "${UH_MinCount}",
+						"MinimalCpuPlatform": "Intel/Auto",
+						"Name": "mysql-autotest-proxy",
+						"NetworkInterface.0.EIP.Bandwidth": "1",
+						"NetworkInterface.0.EIP.CouponId": "",
+						"NetworkInterface.0.EIP.OperatorName": "${UH_EIPType}",
+						"NetworkInterface.0.EIP.PayMode": "Bandwidth",
+						"Password": "${Base64Encode(${Passwd})}",
+						"ProjectId": "${ProjectId}",
+						"Quantity": 1,
+						"Region": "${Region}",
+						"SecurityMode": "Firewall",
+						"SubnetId": "${SubnetId}",
+						"VPCId": "${VPCId}",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UHost",
+					"ApiName": "CreateUHostInstance"
+				},
+				{
+					"ID": "6",
+					"UUID": "9ac931e5-0eec-48da-a070-516dedba1181",
+					"Name": "拿到EIPId",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 10,
+					"Extractor": [
+						{
+							"Expression": "UHostSet.0.IPSet.1.IPId",
+							"ExtractorType": 1,
+							"TargetVariableName": "EIPId",
+							"ExtractorTargetType": 1,
+							"ExtractorProperty": 0
+						}
+					],
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "DescribeUHostInstanceResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"5"
+					],
+					"DependencyUUID": [
+						"fa6916ba-b27e-4fed-8ef3-b88e8c7b44a9"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "DescribeUHostInstance",
+						"EpcInstance": false,
+						"IsolationGroup": "",
+						"LifeCycle": 0,
+						"Limit": 0,
+						"NoEIP": false,
+						"Offset": 0,
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"ResourceType": "",
+						"SubnetId": "",
+						"Tag": "",
+						"UDiskIdForAttachment": "",
+						"UHostIds.0": "${UHostId_1}",
+						"VPCId": "",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UHost",
+					"ApiName": "DescribeUHostInstance"
+				},
+				{
+					"ID": "7",
+					"UUID": "02142cb3-8e91-4fa0-b42c-644d275a9cf7",
+					"Name": "拿到SSH代理EIP",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": [
+						{
+							"Expression": "EIPSet.0.EIPAddr.0.IP",
+							"ExtractorType": 1,
+							"TargetVariableName": "UhostEIP",
+							"ExtractorTargetType": 1,
+							"ExtractorProperty": 0
+						}
+					],
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "DescribeEIPResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"6"
+					],
+					"DependencyUUID": [
+						"9ac931e5-0eec-48da-a070-516dedba1181"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "DescribeEIP",
+						"EIPIds.0": "${EIPId}",
+						"Limit": 0,
+						"Offset": 0,
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UNet",
+					"ApiName": "DescribeEIP"
+				},
+				{
+					"ID": "8",
+					"UUID": "34824dfc-10d0-4887-99ee-e8811574ec0d",
+					"Name": "拿到参数模板GroupId",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": [
+						{
+							"Expression": "DataSet.0.Id",
+							"ExtractorType": 1,
+							"TargetVariableName": "GroupId01",
+							"ExtractorTargetType": 0,
+							"ExtractorProperty": 0
+						}
+					],
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "ListUDBParamTemplateResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"7"
+					],
+					"DependencyUUID": [
+						"02142cb3-8e91-4fa0-b42c-644d275a9cf7"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "ListUDBParamTemplate",
+						"DBVersion": "${DBTypeId}",
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"TemplateType": 0,
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UDB",
+					"ApiName": "ListUDBParamTemplate"
+				},
+				{
+					"ID": "9",
+					"UUID": "2a8d47f3-f904-41be-a406-9f5113bcc52d",
+					"Name": "创建单点MySQL实例（新机型）",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": [
+						{
+							"Expression": "DBId",
+							"ExtractorType": 1,
+							"TargetVariableName": "DBId",
+							"ExtractorTargetType": 1,
+							"ExtractorProperty": 0
+						}
+					],
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "CreateUDBInstanceResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"8"
+					],
+					"DependencyUUID": [
+						"34824dfc-10d0-4887-99ee-e8811574ec0d"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "CreateUDBInstance",
+						"AdminPassword": "${AdminPassword}",
+						"AdminUser": "${AdminUser}",
+						"AlarmTemplateId": "",
+						"BackupCount": 0,
+						"BackupDuration": 0,
+						"BackupId": 0,
+						"BackupTime": 0,
+						"BackupZone": "",
+						"CPU": "",
+						"CaseSensitivityParam": 0,
+						"ChargeType": "Month",
+						"ClusterRole": "",
+						"CouponId": "",
+						"DBSubVersion": "",
+						"DBTypeId": "${DBTypeId}",
+						"DisableSemisync": false,
+						"DiskSpace": "${Diskspace}",
+						"EnableIPv6": false,
+						"InstanceMode": "${InstanceMode}",
+						"InstanceType": "${InstanceType}",
+						"MachineType": "o.mysql2m.small",
+						"MemoryLimit": "",
+						"Name": "autotest-基础05-单点新机型",
+						"ParamGroupId": "${GroupId01}",
+						"Port": 3306,
+						"ProjectId": "${ProjectId}",
+						"Quantity": 0,
+						"Region": "${Region}",
+						"SSDType": "",
+						"SpecificationType": "${SpecificationType}",
+						"SubnetId": "${SubnetId}",
+						"Tag": "",
+						"VPCId": "${VPCId}",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UDB",
+					"ApiName": "CreateUDBInstance"
+				},
+				{
+					"ID": "10",
+					"UUID": "67d3c6d9-648d-4f98-8b84-86380fc16c22",
+					"Name": "轮询实例直至Running",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 35,
+					"IntervalTime": 30,
+					"DelayTime": 200,
+					"Extractor": null,
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "Running",
+							"Operator": "eq",
+							"Expression": "State",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "DescribeUDBInstanceStateResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"9"
+					],
+					"DependencyUUID": [
+						"2a8d47f3-f904-41be-a406-9f5113bcc52d"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "DescribeUDBInstanceState",
+						"DBId": "${DBId}",
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UDB",
+					"ApiName": "DescribeUDBInstanceState"
+				},
+				{
+					"ID": "11",
+					"UUID": "66abcfeb-7087-45a1-8978-a32f1a47ff0e",
+					"Name": "提取实例VirtualIP",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": [
+						{
+							"Expression": "DataSet.0.VirtualIP",
+							"ExtractorType": 1,
+							"TargetVariableName": "VirtualIP",
+							"ExtractorTargetType": 1,
+							"ExtractorProperty": 0
+						}
+					],
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "DescribeUDBInstanceResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"10"
+					],
+					"DependencyUUID": [
+						"67d3c6d9-648d-4f98-8b84-86380fc16c22"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "DescribeUDBInstance",
+						"ClassType": "",
+						"DBId": "${DBId}",
+						"IncludeSlaves": false,
+						"IsInUDBC": false,
+						"Limit": 0,
+						"Offset": 0,
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"Tag": "",
+						"UDBCId": "",
+						"VPCId": "",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UDB",
+					"ApiName": "DescribeUDBInstance"
+				},
+				{
+					"ID": "12",
+					"UUID": "a3beff53-52c7-419f-a291-a51a39208bfc",
+					"Name": "CRUD-建库",
+					"Type": "sql",
+					"Timeout": 10,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": null,
+					"Assertion": null,
+					"Dependency": [
+						"11"
+					],
+					"DependencyUUID": [
+						"66abcfeb-7087-45a1-8978-a32f1a47ff0e"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Port": "3306",
+					"Proxy": {
+						"Addr": "${UhostEIP}:22",
+						"Username": "${Username}",
+						"Password": "${Passwd}",
+						"PrivateRsa": ""
+					},
+					"CmdList": [
+						"create database if not exists test"
+					],
+					"Username": "${AdminUser}",
+					"Password": "${AdminPassword}",
+					"Database": "mysql",
+					"TargetHost": "${VirtualIP}"
+				},
+				{
+					"ID": "13",
+					"UUID": "eb8239af-2cc9-42dc-b457-f4b3cc8366a7",
+					"Name": "CRUD-建表",
+					"Type": "sql",
+					"Timeout": 10,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": null,
+					"Assertion": null,
+					"Dependency": [
+						"12"
+					],
+					"DependencyUUID": [
+						"a3beff53-52c7-419f-a291-a51a39208bfc"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Port": "3306",
+					"Proxy": {
+						"Addr": "${UhostEIP}:22",
+						"Username": "${Username}",
+						"Password": "${Passwd}",
+						"PrivateRsa": ""
+					},
+					"CmdList": [
+						"create table if not exists users (id int primary key auto_increment, name varchar(100))"
+					],
+					"Username": "${AdminUser}",
+					"Password": "${AdminPassword}",
+					"Database": "test",
+					"TargetHost": "${VirtualIP}"
+				},
+				{
+					"ID": "14",
+					"UUID": "d0b6ca5a-611f-45a4-92f0-b0bb1bd57691",
+					"Name": "CRUD-插入",
+					"Type": "sql",
+					"Timeout": 10,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": null,
+					"Assertion": null,
+					"Dependency": [
+						"13"
+					],
+					"DependencyUUID": [
+						"eb8239af-2cc9-42dc-b457-f4b3cc8366a7"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Port": "3306",
+					"Proxy": {
+						"Addr": "${UhostEIP}:22",
+						"Username": "${Username}",
+						"Password": "${Passwd}",
+						"PrivateRsa": ""
+					},
+					"CmdList": [
+						"insert into users (name) values ('Alice')"
+					],
+					"Username": "${AdminUser}",
+					"Password": "${AdminPassword}",
+					"Database": "test",
+					"TargetHost": "${VirtualIP}"
+				},
+				{
+					"ID": "15",
+					"UUID": "81f3e402-9ac0-42e8-b6cc-b2db78a76d2b",
+					"Name": "CRUD-查询",
+					"Type": "sql",
+					"Timeout": 10,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": null,
+					"Assertion": null,
+					"Dependency": [
+						"14"
+					],
+					"DependencyUUID": [
+						"d0b6ca5a-611f-45a4-92f0-b0bb1bd57691"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Port": "3306",
+					"Proxy": {
+						"Addr": "${UhostEIP}:22",
+						"Username": "${Username}",
+						"Password": "${Passwd}",
+						"PrivateRsa": ""
+					},
+					"CmdList": [
+						"select * from users"
+					],
+					"Username": "${AdminUser}",
+					"Password": "${AdminPassword}",
+					"Database": "test",
+					"TargetHost": "${VirtualIP}"
+				},
+				{
+					"ID": "16",
+					"UUID": "bec3b875-3ffb-47fb-af57-61406012c797",
+					"Name": "CRUD-更新",
+					"Type": "sql",
+					"Timeout": 10,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": null,
+					"Assertion": null,
+					"Dependency": [
+						"15"
+					],
+					"DependencyUUID": [
+						"81f3e402-9ac0-42e8-b6cc-b2db78a76d2b"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Port": "3306",
+					"Proxy": {
+						"Addr": "${UhostEIP}:22",
+						"Username": "${Username}",
+						"Password": "${Passwd}",
+						"PrivateRsa": ""
+					},
+					"CmdList": [
+						"update users set name = 'Bob' where name = 'Alice'"
+					],
+					"Username": "${AdminUser}",
+					"Password": "${AdminPassword}",
+					"Database": "test",
+					"TargetHost": "${VirtualIP}"
+				},
+				{
+					"ID": "17",
+					"UUID": "41e77ed8-9bca-434a-87cd-6a49ef6df59e",
+					"Name": "CRUD-删除",
+					"Type": "sql",
+					"Timeout": 10,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": null,
+					"Assertion": null,
+					"Dependency": [
+						"16"
+					],
+					"DependencyUUID": [
+						"bec3b875-3ffb-47fb-af57-61406012c797"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Port": "3306",
+					"Proxy": {
+						"Addr": "${UhostEIP}:22",
+						"Username": "${Username}",
+						"Password": "${Passwd}",
+						"PrivateRsa": ""
+					},
+					"CmdList": [
+						"delete from users where name = 'Bob'"
+					],
+					"Username": "${AdminUser}",
+					"Password": "${AdminPassword}",
+					"Database": "test",
+					"TargetHost": "${VirtualIP}"
+				},
+				{
+					"ID": "18",
+					"UUID": "655cc0f8-25da-4fce-8fba-eb5664e4d1b0",
+					"Name": "CRUD-校验库存在",
+					"Type": "sql",
+					"Timeout": 10,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": null,
+					"Assertion": null,
+					"Dependency": [
+						"17"
+					],
+					"DependencyUUID": [
+						"41e77ed8-9bca-434a-87cd-6a49ef6df59e"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Port": "3306",
+					"Proxy": {
+						"Addr": "${UhostEIP}:22",
+						"Username": "${Username}",
+						"Password": "${Passwd}",
+						"PrivateRsa": ""
+					},
+					"CmdList": [
+						"show databases like 'test'"
+					],
+					"Username": "${AdminUser}",
+					"Password": "${AdminPassword}",
+					"Database": "test",
+					"TargetHost": "${VirtualIP}"
+				},
+				{
+					"ID": "19",
+					"UUID": "6f62f5d7-4afb-43bb-b6c8-dd87d27c57e5",
+					"Name": "关闭MySQL实例",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": null,
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "StopUDBInstanceResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"18"
+					],
+					"DependencyUUID": [
+						"655cc0f8-25da-4fce-8fba-eb5664e4d1b0"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "StopUDBInstance",
+						"DBId": "${DBId}",
+						"ForceToKill": false,
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UDB",
+					"ApiName": "StopUDBInstance"
+				},
+				{
+					"ID": "20",
+					"UUID": "2ec4970e-3488-4439-91eb-d65b5e3364f3",
+					"Name": "轮询实例直至Shutoff",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 10,
+					"IntervalTime": 30,
+					"DelayTime": 0,
+					"Extractor": null,
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "Shutoff",
+							"Operator": "eq",
+							"Expression": "State",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "DescribeUDBInstanceStateResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"19"
+					],
+					"DependencyUUID": [
+						"6f62f5d7-4afb-43bb-b6c8-dd87d27c57e5"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "DescribeUDBInstanceState",
+						"DBId": "${DBId}",
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UDB",
+					"ApiName": "DescribeUDBInstanceState"
+				},
+				{
+					"ID": "21",
+					"UUID": "8c821c6d-a36c-4c1a-ad44-72821be50f3e",
+					"Name": "删除MySQL实例",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": null,
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "DeleteUDBInstanceResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"20"
+					],
+					"DependencyUUID": [
+						"2ec4970e-3488-4439-91eb-d65b5e3364f3"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "DeleteUDBInstance",
+						"DBId": "${DBId}",
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"UDBCId": "",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UDB",
+					"ApiName": "DeleteUDBInstance"
+				},
+				{
+					"ID": "22",
+					"UUID": "e46cdf43-0e77-4385-ae13-7cbaf0cc83f6",
+					"Name": "关闭SSH代理云主机",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": null,
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "PoweroffUHostInstanceResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"21"
+					],
+					"DependencyUUID": [
+						"8c821c6d-a36c-4c1a-ad44-72821be50f3e"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "PoweroffUHostInstance",
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"UHostId": "${UHostId_1}",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UHost",
+					"ApiName": "PoweroffUHostInstance"
+				},
+				{
+					"ID": "23",
+					"UUID": "3270397b-d510-485b-98df-026eb89bb21c",
+					"Name": "轮询云主机直至SHUTOFF",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 20,
+					"IntervalTime": 10,
+					"DelayTime": 5,
+					"Extractor": null,
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "SHUTOFF",
+							"Operator": "eq",
+							"Expression": "State",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "DescribeUHostInstanceResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"22"
+					],
+					"DependencyUUID": [
+						"e46cdf43-0e77-4385-ae13-7cbaf0cc83f6"
+					],
+					"Recycle": false,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "DescribeUHostInstance",
+						"EpcInstance": false,
+						"IsolationGroup": "",
+						"LifeCycle": 0,
+						"Limit": 0,
+						"NoEIP": false,
+						"Offset": 0,
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"ResourceType": "",
+						"SubnetId": "",
+						"Tag": "",
+						"UDiskIdForAttachment": "",
+						"UHostIds.0": "${UHostId_1}",
+						"VPCId": "",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UHost",
+					"ApiName": "DescribeUHostInstance"
+				},
+				{
+					"ID": "24",
+					"UUID": "96b17853-496d-46b2-8aef-40f9128f1c95",
+					"Name": "销毁SSH代理云主机",
+					"Type": "http",
+					"Timeout": 60,
+					"RetryTime": 0,
+					"IntervalTime": 0,
+					"DelayTime": 0,
+					"Extractor": null,
+					"Assertion": [
+						{
+							"Expected": 0,
+							"Operator": "eq",
+							"Expression": "RetCode",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						},
+						{
+							"Expected": "TerminateUHostInstanceResponse",
+							"Operator": "eq",
+							"Expression": "Action",
+							"AssertionType": 1,
+							"AssertionProperty": 0
+						}
+					],
+					"Dependency": [
+						"23"
+					],
+					"DependencyUUID": [
+						"3270397b-d510-485b-98df-026eb89bb21c"
+					],
+					"Recycle": true,
+					"Banned": false,
+					"Method": "POST",
+					"Domain": "${Url}",
+					"TargetPort": "",
+					"ApiPrefix": "/",
+					"Headers": {
+						"Content-Type": "application/json"
+					},
+					"Parameters": {},
+					"Payload": {
+						"Action": "TerminateUHostInstance",
+						"Destroy": 0,
+						"ProjectId": "${ProjectId}",
+						"Region": "${Region}",
+						"ReleaseEIP": true,
+						"ReleaseUDisk": true,
+						"UHostId": "${UHostId_1}",
+						"Zone": "${Zone}"
+					},
+					"FormPayload": {},
+					"Body": "",
+					"IsPublicGateway": true,
+					"Product": "UHost",
+					"ApiName": "TerminateUHostInstance"
+				}
+			],
+			"Variable": [
+				{
+					"Name": "Url",
+					"Type": "string",
+					"Value": "https://api.ucloud.cn",
+					"Description": ""
+				},
+				{
+					"Name": "Region",
+					"Type": "string",
+					"Value": "",
+					"Description": ""
+				},
+				{
+					"Name": "Zone",
+					"Type": "string",
+					"Value": "",
+					"Description": ""
+				},
+				{
+					"Name": "ProjectId",
+					"Type": "string",
+					"Value": "",
+					"Description": ""
+				},
+				{
+					"Name": "InstanceMode",
+					"Type": "string",
+					"Value": "Normal",
+					"Description": ""
+				},
+				{
+					"Name": "InstanceType",
+					"Type": "string",
+					"Value": "NVMe_SSD",
+					"Description": ""
+				},
+				{
+					"Name": "MachineType",
+					"Type": "string",
+					"Value": "o.mysql2m.small",
+					"Description": ""
+				},
+				{
+					"Name": "SpecificationType",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Diskspace",
+					"Type": "string",
+					"Value": "50",
+					"Description": ""
+				},
+				{
+					"Name": "DBTypeId",
+					"Type": "string",
+					"Value": "mysql-5.7",
+					"Description": ""
+				},
+				{
+					"Name": "AdminUser",
+					"Type": "string",
+					"Value": "root",
+					"Description": "DB用户名"
+				},
+				{
+					"Name": "AdminPassword",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "DB登录密码"
+				},
+				{
+					"Name": "ResizeMachineType",
+					"Type": "string",
+					"Value": "o.mysql2m.medium",
+					"Description": ""
+				},
+				{
+					"Name": "ResizeSpecificationType",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "PublicIP",
+					"Type": "string",
+					"Value": "106.75.14.73:22",
+					"Description": "代理主机IP（每次更新）"
+				},
+				{
+					"Name": "Passwd",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "代理主机密码（每次更新）"
+				},
+				{
+					"Name": "Username",
+					"Type": "string",
+					"Value": "ubuntu",
+					"Description": "代理主机用户名（每次更新）"
+				},
+				{
+					"Name": "ModifyAdminPassword",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "修改后的实例密码"
+				},
+				{
+					"Name": "ResizeDiskspace",
+					"Type": "string",
+					"Value": "100",
+					"Description": ""
+				},
+				{
+					"Name": "CPU",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Sysd_Size",
+					"Type": "string",
+					"Value": "20",
+					"Description": ""
+				},
+				{
+					"Name": "Sysd_Type",
+					"Type": "string",
+					"Value": "CLOUD_RSSD",
+					"Description": ""
+				},
+				{
+					"Name": "DBd_Size",
+					"Type": "string",
+					"Value": "20",
+					"Description": ""
+				},
+				{
+					"Name": "DBd_Type",
+					"Type": "string",
+					"Value": "CLOUD_RSSD",
+					"Description": ""
+				},
+				{
+					"Name": "UhostMachineType",
+					"Type": "string",
+					"Value": "O",
+					"Description": ""
+				},
+				{
+					"Name": "UH_MaxCount",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Memory",
+					"Type": "string",
+					"Value": "1024",
+					"Description": ""
+				},
+				{
+					"Name": "UH_MinCount",
+					"Type": "string",
+					"Value": "0",
+					"Description": ""
+				},
+				{
+					"Name": "UH_EIPType",
+					"Type": "string",
+					"Value": "BGP",
+					"Description": ""
+				},
+				{
+					"Name": "DeletedMark",
+					"Type": "int64",
+					"Value": 0,
+					"Description": ""
+				}
+			]
+		}
+	],
+	"VariableGroupList": [
+		{
+			"UUID": "fba5d16a-24da-47f5-87f6-d7780b0b200a",
+			"Name": "拨测（国内）",
+			"Description": "国内（不含香港/台北）",
+			"ScenarioUUID": "27d99a6c-380c-46b6-8173-8183b87a228a",
+			"VariableGroupType": 0,
+			"Variable": [
+				{
+					"Name": "InstanceMode",
+					"Type": "string",
+					"Value": "Normal",
+					"Description": ""
+				},
+				{
+					"Name": "InstanceType",
+					"Type": "string",
+					"Value": "NVMe_SSD",
+					"Description": ""
+				},
+				{
+					"Name": "MachineType",
+					"Type": "string",
+					"Value": "o.mysql2m.small",
+					"Description": ""
+				},
+				{
+					"Name": "SpecificationType",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Diskspace",
+					"Type": "string",
+					"Value": "50",
+					"Description": ""
+				},
+				{
+					"Name": "DBTypeId",
+					"Type": "string",
+					"Value": "mysql-5.7",
+					"Description": ""
+				},
+				{
+					"Name": "AdminUser",
+					"Type": "string",
+					"Value": "root",
+					"Description": "DB用户名"
+				},
+				{
+					"Name": "AdminPassword",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "DB登录密码"
+				},
+				{
+					"Name": "ResizeMachineType",
+					"Type": "string",
+					"Value": "o.mysql2m.medium",
+					"Description": ""
+				},
+				{
+					"Name": "ResizeSpecificationType",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "PublicIP",
+					"Type": "string",
+					"Value": "106.75.14.73:22",
+					"Description": "代理主机IP（每次更新）"
+				},
+				{
+					"Name": "Passwd",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "代理主机密码（每次更新）"
+				},
+				{
+					"Name": "Username",
+					"Type": "string",
+					"Value": "ubuntu",
+					"Description": "代理主机用户名（每次更新）"
+				},
+				{
+					"Name": "ModifyAdminPassword",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "修改后的实例密码"
+				},
+				{
+					"Name": "ResizeDiskspace",
+					"Type": "string",
+					"Value": "100",
+					"Description": ""
+				},
+				{
+					"Name": "CPU",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Sysd_Size",
+					"Type": "string",
+					"Value": "20",
+					"Description": ""
+				},
+				{
+					"Name": "Sysd_Type",
+					"Type": "string",
+					"Value": "CLOUD_RSSD",
+					"Description": ""
+				},
+				{
+					"Name": "DBd_Size",
+					"Type": "string",
+					"Value": "20",
+					"Description": ""
+				},
+				{
+					"Name": "DBd_Type",
+					"Type": "string",
+					"Value": "CLOUD_RSSD",
+					"Description": ""
+				},
+				{
+					"Name": "UhostMachineType",
+					"Type": "string",
+					"Value": "O",
+					"Description": ""
+				},
+				{
+					"Name": "UH_MaxCount",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Memory",
+					"Type": "string",
+					"Value": "1024",
+					"Description": ""
+				},
+				{
+					"Name": "UH_MinCount",
+					"Type": "string",
+					"Value": "0",
+					"Description": ""
+				},
+				{
+					"Name": "UH_EIPType",
+					"Type": "string",
+					"Value": "BGP",
+					"Description": ""
+				},
+				{
+					"Name": "DeletedMark",
+					"Type": "int64",
+					"Value": 0,
+					"Description": ""
+				}
+			],
+			"CreatedAt": 1780565108,
+			"CreatedBy": "dbassist",
+			"UpdatedAt": 1780565108,
+			"UpdatedBy": "dbassist",
+			"DeletedAt": 0,
+			"DeletedBy": ""
+		},
+		{
+			"UUID": "32fe46b5-931f-4457-a9fc-a79fb0f5caa4",
+			"Name": "拨测（海外）",
+			"Description": "海外可用区",
+			"ScenarioUUID": "27d99a6c-380c-46b6-8173-8183b87a228a",
+			"VariableGroupType": 0,
+			"Variable": [
+				{
+					"Name": "InstanceMode",
+					"Type": "string",
+					"Value": "Normal",
+					"Description": ""
+				},
+				{
+					"Name": "InstanceType",
+					"Type": "string",
+					"Value": "NVMe_SSD",
+					"Description": ""
+				},
+				{
+					"Name": "MachineType",
+					"Type": "string",
+					"Value": "o.mysql2m.small",
+					"Description": ""
+				},
+				{
+					"Name": "SpecificationType",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Diskspace",
+					"Type": "string",
+					"Value": "50",
+					"Description": ""
+				},
+				{
+					"Name": "DBTypeId",
+					"Type": "string",
+					"Value": "mysql-5.7",
+					"Description": ""
+				},
+				{
+					"Name": "AdminUser",
+					"Type": "string",
+					"Value": "root",
+					"Description": "DB用户名"
+				},
+				{
+					"Name": "AdminPassword",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "DB登录密码"
+				},
+				{
+					"Name": "ResizeMachineType",
+					"Type": "string",
+					"Value": "o.mysql2m.medium",
+					"Description": ""
+				},
+				{
+					"Name": "ResizeSpecificationType",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "PublicIP",
+					"Type": "string",
+					"Value": "106.75.14.73:22",
+					"Description": "代理主机IP（每次更新）"
+				},
+				{
+					"Name": "Passwd",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "代理主机密码（每次更新）"
+				},
+				{
+					"Name": "Username",
+					"Type": "string",
+					"Value": "ubuntu",
+					"Description": "代理主机用户名（每次更新）"
+				},
+				{
+					"Name": "ModifyAdminPassword",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "修改后的实例密码"
+				},
+				{
+					"Name": "ResizeDiskspace",
+					"Type": "string",
+					"Value": "100",
+					"Description": ""
+				},
+				{
+					"Name": "CPU",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Sysd_Size",
+					"Type": "string",
+					"Value": "20",
+					"Description": ""
+				},
+				{
+					"Name": "Sysd_Type",
+					"Type": "string",
+					"Value": "CLOUD_RSSD",
+					"Description": ""
+				},
+				{
+					"Name": "DBd_Size",
+					"Type": "string",
+					"Value": "20",
+					"Description": ""
+				},
+				{
+					"Name": "DBd_Type",
+					"Type": "string",
+					"Value": "CLOUD_RSSD",
+					"Description": ""
+				},
+				{
+					"Name": "UhostMachineType",
+					"Type": "string",
+					"Value": "O",
+					"Description": ""
+				},
+				{
+					"Name": "UH_MaxCount",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Memory",
+					"Type": "string",
+					"Value": "1024",
+					"Description": ""
+				},
+				{
+					"Name": "UH_MinCount",
+					"Type": "string",
+					"Value": "0",
+					"Description": ""
+				},
+				{
+					"Name": "UH_EIPType",
+					"Type": "string",
+					"Value": "International",
+					"Description": ""
+				},
+				{
+					"Name": "DeletedMark",
+					"Type": "int64",
+					"Value": 0,
+					"Description": ""
+				}
+			],
+			"CreatedAt": 1780565108,
+			"CreatedBy": "dbassist",
+			"UpdatedAt": 1780565108,
+			"UpdatedBy": "dbassist",
+			"DeletedAt": 0,
+			"DeletedBy": ""
+		}
+	],
+	"FileList": []
+}

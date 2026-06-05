@@ -1,0 +1,30 @@
+---
+description: When user works on Nuwa test automation, requirements/*.md, or asks to generate scene JSON, run dbassist and use db-automation skill.
+globs:
+  - requirements/**/*.md
+  - output/**/*
+alwaysApply: false
+---
+
+# dbassist SOP（Agent 自动执行）
+
+用户要新建数据库 Nuwa 自动化时，**你先帮用户跑命令**，不要让用户自己记一堆 cmd。
+
+## 新建自动化
+
+1. 确认需求文件在 `requirements/*.md`，其中有 `产品: mysql`（或 pgsql/sqlserver/mongo/proxy）。
+2. 在项目根执行：
+   ```bash
+   ./dbassist run requirements/<文件名>.md
+   ```
+3. 阅读生成的 `output/<产品>/*.agent.md`。
+4. 按任务写完整 Nuwa JSON 到任务里指定的 `output/<产品>/*.json`。
+5. 执行 `./dbassist finish <json路径>`，告诉用户可否导入 Nuwa。
+
+## 原则
+
+- 先理解 `skills/distilled/nuwa-rules/`，MySQL 再读 `skills/distilled/mysql/CORPUS-GUIDE.md`，再检索 chunks，再读需求。
+- `data/mysql/` 语料变更后先 `./dbassist distill`（当前约 94 场景；chunks 全量重建，勿引用已删的 data.json）。
+- 禁止整包克隆旧 UUID；按需求新编排，API 形态须出现在 chunks 中。
+- 凭据 `config/nuwa-test-secrets.json`；前置 1–5 `config/nuwa-mysql-preflight-steps.json`；O2 变量 `config/nuwa-mysql-variable-groups.json`。
+- MySQL 须 **场景 Variable + 双变量组**；覆盖导入勾选「覆盖变量组」。

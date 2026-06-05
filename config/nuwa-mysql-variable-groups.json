@@ -1,0 +1,531 @@
+{
+	"version": 3,
+	"description": "CreateUDB MachineType 字面量 o.mysql2m.small；变量组拨测（国内/海外）",
+	"ScenarioUUID": "27d99a6c-380c-46b6-8173-8183b87a228a",
+	"ScenarioVariable": [
+		{
+			"Name": "Url",
+			"Type": "string",
+			"Value": "https://api.ucloud.cn",
+			"Description": ""
+		},
+		{
+			"Name": "Region",
+			"Type": "string",
+			"Value": "",
+			"Description": ""
+		},
+		{
+			"Name": "Zone",
+			"Type": "string",
+			"Value": "",
+			"Description": ""
+		},
+		{
+			"Name": "ProjectId",
+			"Type": "string",
+			"Value": "",
+			"Description": ""
+		},
+		{
+			"Name": "InstanceMode",
+			"Type": "string",
+			"Value": "Normal",
+			"Description": ""
+		},
+		{
+			"Name": "InstanceType",
+			"Type": "string",
+			"Value": "NVMe_SSD",
+			"Description": ""
+		},
+		{
+			"Name": "MachineType",
+			"Type": "string",
+			"Value": "o.mysql2m.small",
+			"Description": ""
+		},
+		{
+			"Name": "SpecificationType",
+			"Type": "string",
+			"Value": "1",
+			"Description": ""
+		},
+		{
+			"Name": "Diskspace",
+			"Type": "string",
+			"Value": "50",
+			"Description": ""
+		},
+		{
+			"Name": "DBTypeId",
+			"Type": "string",
+			"Value": "mysql-5.7",
+			"Description": ""
+		},
+		{
+			"Name": "AdminUser",
+			"Type": "string",
+			"Value": "root",
+			"Description": "DB用户名"
+		},
+		{
+			"Name": "AdminPassword",
+			"Type": "string",
+			"Value": "3YmMKH66Gu9FVEM8",
+			"Description": "DB登录密码"
+		},
+		{
+			"Name": "ResizeMachineType",
+			"Type": "string",
+			"Value": "o.mysql2m.medium",
+			"Description": ""
+		},
+		{
+			"Name": "ResizeSpecificationType",
+			"Type": "string",
+			"Value": "1",
+			"Description": ""
+		},
+		{
+			"Name": "PublicIP",
+			"Type": "string",
+			"Value": "106.75.14.73:22",
+			"Description": "代理主机IP（每次更新）"
+		},
+		{
+			"Name": "Passwd",
+			"Type": "string",
+			"Value": "3YmMKH66Gu9FVEM8",
+			"Description": "代理主机密码（每次更新）"
+		},
+		{
+			"Name": "Username",
+			"Type": "string",
+			"Value": "ubuntu",
+			"Description": "代理主机用户名（每次更新）"
+		},
+		{
+			"Name": "ModifyAdminPassword",
+			"Type": "string",
+			"Value": "3YmMKH66Gu9FVEM8",
+			"Description": "修改后的实例密码"
+		},
+		{
+			"Name": "ResizeDiskspace",
+			"Type": "string",
+			"Value": "100",
+			"Description": ""
+		},
+		{
+			"Name": "CPU",
+			"Type": "string",
+			"Value": "1",
+			"Description": ""
+		},
+		{
+			"Name": "Sysd_Size",
+			"Type": "string",
+			"Value": "20",
+			"Description": ""
+		},
+		{
+			"Name": "Sysd_Type",
+			"Type": "string",
+			"Value": "CLOUD_RSSD",
+			"Description": ""
+		},
+		{
+			"Name": "DBd_Size",
+			"Type": "string",
+			"Value": "20",
+			"Description": ""
+		},
+		{
+			"Name": "DBd_Type",
+			"Type": "string",
+			"Value": "CLOUD_RSSD",
+			"Description": ""
+		},
+		{
+			"Name": "UhostMachineType",
+			"Type": "string",
+			"Value": "O",
+			"Description": ""
+		},
+		{
+			"Name": "UH_MaxCount",
+			"Type": "string",
+			"Value": "1",
+			"Description": ""
+		},
+		{
+			"Name": "Memory",
+			"Type": "string",
+			"Value": "1024",
+			"Description": ""
+		},
+		{
+			"Name": "UH_MinCount",
+			"Type": "string",
+			"Value": "0",
+			"Description": ""
+		},
+		{
+			"Name": "UH_EIPType",
+			"Type": "string",
+			"Value": "BGP",
+			"Description": ""
+		},
+		{
+			"Name": "DeletedMark",
+			"Type": "int64",
+			"Value": 0,
+			"Description": ""
+		}
+	],
+	"VariableGroupList": [
+		{
+			"UUID": "fba5d16a-24da-47f5-87f6-d7780b0b200a",
+			"Name": "拨测（国内）",
+			"Description": "国内（不含香港/台北）",
+			"ScenarioUUID": "27d99a6c-380c-46b6-8173-8183b87a228a",
+			"VariableGroupType": 0,
+			"Variable": [
+				{
+					"Name": "InstanceMode",
+					"Type": "string",
+					"Value": "Normal",
+					"Description": ""
+				},
+				{
+					"Name": "InstanceType",
+					"Type": "string",
+					"Value": "NVMe_SSD",
+					"Description": ""
+				},
+				{
+					"Name": "MachineType",
+					"Type": "string",
+					"Value": "o.mysql2m.small",
+					"Description": ""
+				},
+				{
+					"Name": "SpecificationType",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Diskspace",
+					"Type": "string",
+					"Value": "50",
+					"Description": ""
+				},
+				{
+					"Name": "DBTypeId",
+					"Type": "string",
+					"Value": "mysql-5.7",
+					"Description": ""
+				},
+				{
+					"Name": "AdminUser",
+					"Type": "string",
+					"Value": "root",
+					"Description": "DB用户名"
+				},
+				{
+					"Name": "AdminPassword",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "DB登录密码"
+				},
+				{
+					"Name": "ResizeMachineType",
+					"Type": "string",
+					"Value": "o.mysql2m.medium",
+					"Description": ""
+				},
+				{
+					"Name": "ResizeSpecificationType",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "PublicIP",
+					"Type": "string",
+					"Value": "106.75.14.73:22",
+					"Description": "代理主机IP（每次更新）"
+				},
+				{
+					"Name": "Passwd",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "代理主机密码（每次更新）"
+				},
+				{
+					"Name": "Username",
+					"Type": "string",
+					"Value": "ubuntu",
+					"Description": "代理主机用户名（每次更新）"
+				},
+				{
+					"Name": "ModifyAdminPassword",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "修改后的实例密码"
+				},
+				{
+					"Name": "ResizeDiskspace",
+					"Type": "string",
+					"Value": "100",
+					"Description": ""
+				},
+				{
+					"Name": "CPU",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Sysd_Size",
+					"Type": "string",
+					"Value": "20",
+					"Description": ""
+				},
+				{
+					"Name": "Sysd_Type",
+					"Type": "string",
+					"Value": "CLOUD_RSSD",
+					"Description": ""
+				},
+				{
+					"Name": "DBd_Size",
+					"Type": "string",
+					"Value": "20",
+					"Description": ""
+				},
+				{
+					"Name": "DBd_Type",
+					"Type": "string",
+					"Value": "CLOUD_RSSD",
+					"Description": ""
+				},
+				{
+					"Name": "UhostMachineType",
+					"Type": "string",
+					"Value": "O",
+					"Description": ""
+				},
+				{
+					"Name": "UH_MaxCount",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Memory",
+					"Type": "string",
+					"Value": "1024",
+					"Description": ""
+				},
+				{
+					"Name": "UH_MinCount",
+					"Type": "string",
+					"Value": "0",
+					"Description": ""
+				},
+				{
+					"Name": "UH_EIPType",
+					"Type": "string",
+					"Value": "BGP",
+					"Description": ""
+				},
+				{
+					"Name": "DeletedMark",
+					"Type": "int64",
+					"Value": 0,
+					"Description": ""
+				}
+			],
+			"CreatedAt": 1780565108,
+			"CreatedBy": "dbassist",
+			"UpdatedAt": 1780565108,
+			"UpdatedBy": "dbassist",
+			"DeletedAt": 0,
+			"DeletedBy": ""
+		},
+		{
+			"UUID": "32fe46b5-931f-4457-a9fc-a79fb0f5caa4",
+			"Name": "拨测（海外）",
+			"Description": "海外可用区",
+			"ScenarioUUID": "27d99a6c-380c-46b6-8173-8183b87a228a",
+			"VariableGroupType": 0,
+			"Variable": [
+				{
+					"Name": "InstanceMode",
+					"Type": "string",
+					"Value": "Normal",
+					"Description": ""
+				},
+				{
+					"Name": "InstanceType",
+					"Type": "string",
+					"Value": "NVMe_SSD",
+					"Description": ""
+				},
+				{
+					"Name": "MachineType",
+					"Type": "string",
+					"Value": "o.mysql2m.small",
+					"Description": ""
+				},
+				{
+					"Name": "SpecificationType",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Diskspace",
+					"Type": "string",
+					"Value": "50",
+					"Description": ""
+				},
+				{
+					"Name": "DBTypeId",
+					"Type": "string",
+					"Value": "mysql-5.7",
+					"Description": ""
+				},
+				{
+					"Name": "AdminUser",
+					"Type": "string",
+					"Value": "root",
+					"Description": "DB用户名"
+				},
+				{
+					"Name": "AdminPassword",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "DB登录密码"
+				},
+				{
+					"Name": "ResizeMachineType",
+					"Type": "string",
+					"Value": "o.mysql2m.medium",
+					"Description": ""
+				},
+				{
+					"Name": "ResizeSpecificationType",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "PublicIP",
+					"Type": "string",
+					"Value": "106.75.14.73:22",
+					"Description": "代理主机IP（每次更新）"
+				},
+				{
+					"Name": "Passwd",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "代理主机密码（每次更新）"
+				},
+				{
+					"Name": "Username",
+					"Type": "string",
+					"Value": "ubuntu",
+					"Description": "代理主机用户名（每次更新）"
+				},
+				{
+					"Name": "ModifyAdminPassword",
+					"Type": "string",
+					"Value": "3YmMKH66Gu9FVEM8",
+					"Description": "修改后的实例密码"
+				},
+				{
+					"Name": "ResizeDiskspace",
+					"Type": "string",
+					"Value": "100",
+					"Description": ""
+				},
+				{
+					"Name": "CPU",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Sysd_Size",
+					"Type": "string",
+					"Value": "20",
+					"Description": ""
+				},
+				{
+					"Name": "Sysd_Type",
+					"Type": "string",
+					"Value": "CLOUD_RSSD",
+					"Description": ""
+				},
+				{
+					"Name": "DBd_Size",
+					"Type": "string",
+					"Value": "20",
+					"Description": ""
+				},
+				{
+					"Name": "DBd_Type",
+					"Type": "string",
+					"Value": "CLOUD_RSSD",
+					"Description": ""
+				},
+				{
+					"Name": "UhostMachineType",
+					"Type": "string",
+					"Value": "O",
+					"Description": ""
+				},
+				{
+					"Name": "UH_MaxCount",
+					"Type": "string",
+					"Value": "1",
+					"Description": ""
+				},
+				{
+					"Name": "Memory",
+					"Type": "string",
+					"Value": "1024",
+					"Description": ""
+				},
+				{
+					"Name": "UH_MinCount",
+					"Type": "string",
+					"Value": "0",
+					"Description": ""
+				},
+				{
+					"Name": "UH_EIPType",
+					"Type": "string",
+					"Value": "International",
+					"Description": ""
+				},
+				{
+					"Name": "DeletedMark",
+					"Type": "int64",
+					"Value": 0,
+					"Description": ""
+				}
+			],
+			"CreatedAt": 1780565108,
+			"CreatedBy": "dbassist",
+			"UpdatedAt": 1780565108,
+			"UpdatedBy": "dbassist",
+			"DeletedAt": 0,
+			"DeletedBy": ""
+		}
+	]
+}

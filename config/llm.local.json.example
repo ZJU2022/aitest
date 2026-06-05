@@ -1,0 +1,7 @@
+{
+  "provider": "yq66",
+  "baseURL": "https://yq66.ai",
+  "model": "gpt-5.4",
+  "apiKey": "在源启控制台-令牌管理复制",
+  "doc": "https://riuwkzrplh.apifox.cn/doc-8758638"
+}

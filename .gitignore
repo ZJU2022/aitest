@@ -1,0 +1,7 @@
+/dbassist
+bin/
+out_gen.json
+
+# 凭据与本地配置（勿提交 GitHub）
+config/llm.local.json
+config/nuwa-test-secrets.json
